@@ -10,19 +10,19 @@ branch it describes that branch, so it is already true when the branch merges.
 
 - **State:** `SPECS.md` is on `main` (PRs #4, #7, #8). This branch saves
   mae's Google Stitch export as `context/design/stitch-proposal.html.txt` and
-  reviews it in [design/stitch-proposal.md](design/stitch-proposal.md): every
-  divergence from the DoD, five palette-neutral ideas to adopt, and what to
-  reject. `SPECS.md` is unchanged. There is no HTML and no automated test.
+  reviews it in [design/stitch-proposal.md](design/stitch-proposal.md). mae
+  chose the warm palette (Q16), so a separate `SPECS.md` commit recolors the
+  spec to `stone` + `amber`, moves Warning to yellow, and adds uppercase
+  metric labels and skill tiles in the agent row
+  ([decisions/2026-12-02-warm-palette.md](decisions/2026-12-02-warm-palette.md)).
+  There is no HTML and no automated test.
 - **Last session (2026-12-02):** listed the remaining milestone tasks for
-  mae, then did Phase 4 steps 1 to 3 from the HTML mae sent.
+  mae, did Phase 4 from the HTML mae sent, then applied mae's palette choice.
 - **In progress:** nothing half-finished.
-- **Next action:** once Q16 is answered, write one `SPECS.md` commit that
-  applies the "Adopt" list in [design/stitch-proposal.md](design/stitch-proposal.md)
-  (DASH-1 footer lines, uppercase labels, `tabular-nums`, `font-mono` for
-  machine values, skill tiles in the agent row, the Skills callout) and the
-  palette if it changes; tick the last Phase 4 boxes. Then Phase 5, the build.
-- **Waiting on mae:** Q16 (keep slate and indigo, or warm stone and amber),
-  and merging this pull request.
+- **Next action:** Phase 5, the build, cut from `main` after this pull
+  request merges. The first `.html` file may be added then (SPECS.md is
+  already on `main`).
+- **Waiting on mae:** merging this pull request.
 - **Tried and ruled out:** a card grid for agents (mae prefers a table).
   Sortable columns, Pause/Activate and "View errors" row actions. A ring on a
   failing `<tr>` (an inset left bar on the first cell is used instead).
@@ -71,7 +71,7 @@ before it.
 
 - [x] Generate the proposal from `SPECS.md` ([deliverables/2-stitch-proposal.md](deliverables/2-stitch-proposal.md)) (mae, HTML export saved 2026-12-02)
 - [x] Record divergences and adopted visual direction ([design/stitch-proposal.md](design/stitch-proposal.md), 2026-12-02)
-- [ ] Settle Q16 (palette), then apply the "Adopt" list to `SPECS.md` in a new commit
+- [x] Settle Q16 (palette), then apply the "Adopt" list to `SPECS.md` in a new commit (warm palette, 2026-12-02)
 
 ## Phase 5 — Build the prototype
 

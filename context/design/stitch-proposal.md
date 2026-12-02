@@ -4,7 +4,7 @@ topic: deliverable
 sources:
   - mae, chat 2026-12-02 (Stitch HTML export, saved as stitch-proposal.html.txt)
 updated: 2026-12-02
-status: draft
+status: stable
 ---
 
 # Google Stitch proposal, review
@@ -18,8 +18,9 @@ The `.txt` extension is deliberate: as a `.html` file it would trip the T1
 file listing and the T4 `style=` grep in the final review. Stitch is design
 guidance only. It has no say on structure, data, components or behavior
 ([../setup.md](../setup.md), "Which source wins"), and most of it diverges
-from the DoD. A few palette-neutral ideas are worth keeping, listed below.
-Whether to switch to Stitch's warm palette is open as Q16.
+from the DoD. A few ideas are worth keeping, listed below, and mae chose Stitch's warm
+palette (Q16, [../decisions/2026-12-02-warm-palette.md](../decisions/2026-12-02-warm-palette.md)).
+Both are now in `SPECS.md`.
 
 To view it, copy the file to a scratch folder outside the repo as `.html` and
 open it in a browser. It loads Tailwind and fonts from the network.
@@ -76,28 +77,29 @@ meets the DoD; none of them needs a spec change.
 
 ### Adopt (no conflict with the brief or the DoD)
 
-These are palette-neutral and can go into `SPECS.md` in a new commit of
-their own, after Q16 is settled, so the spec is edited once.
+Checked against `SPECS.md` on 2026-12-02. Items 1, 3 and 5 turned out to be
+in the spec already; 2 and 4 were added in the same commit as the palette.
 
-1. **Metric card footer line.** A small muted line under each value, derived from §14 so it stays consistent: "N contracts billed · Nov 2026" (revenue), "List price $X" (losses), "of N agents" (active), the failing agents' names (failing). Changes DASH-1.
-2. **Uppercase metric labels** (`text-xs font-semibold uppercase tracking-wide`) and `tabular-nums` on every money value, count and timestamp.
-3. **Monospace for machine values**: Tailwind's own `font-mono` stack (no web font, C12 holds) for IDs, timestamps and error types.
-4. **Skills row as small tiles**: in the expanded agent row, each skill as a tile with name, one-line description and minimum tier badge, behind a left accent bar. Fits AGT-3 / 12.9.
-5. **Skill explainer as a callout**: the "what is a skill" text in a tinted box with an icon at the top of the Skills section (SKL-1).
+1. **Metric card footer line.** A small muted line under each value, derived from §14. Already in DASH-1 (sub-lines).
+2. **Uppercase metric labels** (`text-xs font-semibold uppercase tracking-wide`) and `tabular-nums` on the metric values. Added to DASH-2; money columns already used `tabular-nums`.
+3. **Monospace for machine values**: Tailwind's own `font-mono` stack (no web font, C12 holds). Already used for contract IDs, error timestamps, the trace and the textarea.
+4. **Skills row as small tiles**: in the expanded agent row, each skill as a tile with name, one-line description and minimum tier badge. Added to AGT-3. Stitch's left accent bar was left out because a failing agent's skills row already carries a red bar on that edge.
+5. **Skill explainer as a callout**: already SKL-1 (tinted box with the `light-bulb` icon).
 
 Already in the spec and matching Stitch, so nothing to change: the tinted
 pill for the active sidebar link (SHELL-3), status badges with a leading dot
 (§4.3), and the full-width expandable skills row.
 
-### Decide (Q16)
+### Palette (Q16, decided 2026-12-02: warm)
 
 Stitch's warm palette (cream `#fff8f4` surfaces, amber-brown `#815500`
 primary) versus the spec's slate neutrals and indigo primary (§4.1). In
 Tailwind's built-in colors the warm version is roughly `stone` neutrals with
 an `amber-700` / `amber-800` primary. The catch: the agreed severity colors
 (Q7, D6.8) put Warning on amber and Error on orange, so an amber primary
-would make buttons, active links and Warning badges look alike. Proposed
-default: keep slate and indigo.
+would make buttons, active links and Warning badges look alike. mae chose
+the warm palette; Warning moved to yellow to keep them apart. Details in
+[../decisions/2026-12-02-warm-palette.md](../decisions/2026-12-02-warm-palette.md).
 
 ### Reject
 

@@ -12,12 +12,12 @@ Design guidance only. Not the final deliverable, and not code to copy.
 - [x] Compare the proposal against [../definition-of-done.md](../definition-of-done.md)
       and list every place it diverges (missing sections, wrong components,
       missing interactions, extra features).
-- [ ] Decide the visual direction to adopt (colors, typography, spacing, icon
+- [x] Decide the visual direction to adopt (colors, typography, spacing, icon
       style) and, if it changes the spec, update `SPECS.md` in a new commit.
 
 ## Completion checklist
 
 - [x] P4 proposal generated from `SPECS.md`
 - [x] Divergences from the brief listed
-- [ ] Visual direction recorded in `SPECS.md` or `context/design/` (adopt and reject lists are in [../design/stitch-proposal.md](../design/stitch-proposal.md); the palette waits on Q16)
+- [x] Visual direction recorded in `SPECS.md` or `context/design/` ([../design/stitch-proposal.md](../design/stitch-proposal.md), [../decisions/2026-12-02-warm-palette.md](../decisions/2026-12-02-warm-palette.md), `SPECS.md` §4)
 - [x] Nothing from Stitch is adopted that conflicts with the brief (P5)

@@ -12,24 +12,33 @@ When you start:
    commit to `main`.
 2. Read the files in the "Start here" list in [README.md](README.md).
 3. From the repo root, run `python3 context/check.py` and read what it prints,
-   including the unmerged branches it lists. If it fails on something you did
-   not cause, fix it before starting; if the failure is the commit-order rule,
-   stop and tell mae.
+   including the unmerged branches it lists with their goals. If one covers
+   the same work or the same section of `index.html`, read its work file
+   (`git show <branch>:context/work/<file>`) and tell mae before starting. If
+   the check fails on something you did not cause, fix it before starting; if
+   the failure is the commit-order rule, stop and tell mae.
+4. **Claim:** in your branch's first commit, add its work file in
+   [work/](work/) and push it ([work/README.md](work/README.md) has the name
+   and format). Skip this only for a small change that reaches its pull
+   request in the same session.
 
 While you work:
 
-4. Write a fact down in the turn you learn it, in the place "Where things go"
+5. Write a fact down in the turn you learn it, in the place "Where things go"
    names. A session can end without warning.
-5. Commit and push unfinished work to your branch. The next agent has no
-   memory of this session, so anything not pushed is lost.
+6. Keep your work file current, and commit and push unfinished work to your
+   branch. The next agent has no memory of this session, so anything not
+   pushed is lost.
 
 Before you stop:
 
-6. Tick what is finished in [todo.md](todo.md) and rewrite its "Now" block so
-   a stranger could continue: the state, what is half-finished and where it
-   is, the next action, what you tried that did not work, what is waiting on
-   mae, and the last thing you verified, with today's date.
-7. Run `python3 context/check.py` again, commit, push the branch, and open a
+7. If the work is not finished, bring your work file up to date (state, next
+   action, what you tried, what waits on mae, last verified) and push.
+8. If it is ready to merge: merge `origin/main` into the branch, tick what is
+   finished in [todo.md](todo.md), and in one closing commit delete your work
+   file and add a log entry in [log/](log/)
+   ([log/README.md](log/README.md) has the name and format).
+9. Run `python3 context/check.py` again, commit, push the branch, and open a
    pull request (or update the open one) that says what it changes and what
    is left. mae reviews and merges; do not merge it yourself.
 
@@ -77,7 +86,7 @@ Before you stop:
 - **On what exists and what is done:** git and the files themselves. If a note
   here says `SPECS.md` does not exist and `ls` shows it, the note is stale.
 - When two sources disagree, correct the lower one in the same session and say
-  so in the "Now" block of [todo.md](todo.md). Never change the brief to match
+  so in your work file or log entry. Never change the brief to match
   another file.
 
 ## Tools
@@ -135,13 +144,42 @@ Each kind of fact has one home. Other files link to it instead of repeating it.
 
 | You have | Put it in | Also update |
 | --- | --- | --- |
-| New material from mae or the client (file, link, message) | The doc it belongs in, distilled. [brief.md](brief.md) only if it comes from the client's brief | README ingestion log. Raw files may sit in `_raw/` while being worked on; remove them once synthesized (git history keeps them) |
+| New material from mae or the client (file, link, message) | The doc it belongs in, distilled. [brief.md](brief.md) only if it comes from the client's brief | A new entry in [log/](log/). Raw files may sit in `_raw/` while being worked on; remove them once synthesized (git history keeps them) |
 | A new or changed requirement | [definition-of-done.md](definition-of-done.md) first | The affected checklist in [deliverables/](deliverables/) |
 | A decision or answer from mae | A new note in [decisions/](decisions/), in mae's words, from the template | Move the question to Answered in [open-questions.md](open-questions.md); the DoD if a requirement changed. If it replaces an earlier decision, mark the old note `superseded by <file>` |
-| A question only mae can answer | [open-questions.md](open-questions.md), with a proposed default | The "Now" block if it blocks work |
-| Progress, half-finished work, what you tried | The "Now" block and checkboxes in [todo.md](todo.md) | Nothing else: status is written nowhere else |
+| A question only mae can answer | [open-questions.md](open-questions.md), with a proposed default | Your work file, if it blocks your work |
+| Progress, half-finished work, what you tried | Your branch's file in [work/](work/) | Nothing else while the branch is open |
+| A phase step finished | Its checkbox in [todo.md](todo.md), ticked in the commit that finishes it | — |
+| Work that is ready to merge | A new entry in [log/](log/), in the closing commit that deletes the work file | — |
+| A build convention, or an idea ruled out for good | "Building `index.html`" below | — |
 | A trap, a tool quirk, or a preference of mae's | "Gotchas and preferences" below, dated | — |
 | A new file or folder in `context/` | — | A README index row in the same commit |
+
+## Building `index.html`
+
+How the prototype is put together, so a new section or fix fits in. Moved
+here from the old "Now" block in todo.md (2026-12-02).
+
+- Each section owns two marked regions in `index.html`: its `<section>` in
+  the markup (`SECTION n: …` comments) and `/* #region SECTION <id> */` in
+  the script. A region sets `sections.<id>.render(body)` and adds its click
+  handlers with `Object.assign(actions, { … })`, using the action names in
+  SPECS 13.1.7. Two branches that touch different sections do not conflict.
+- Shared code goes in COMPONENTS; anything a section adds there should be
+  generic.
+- Section tests (`tests/dashboard-users.test.js`,
+  `tests/agents-skills.test.js`, `tests/contracts-errors.test.js`) render the
+  sections outside a browser and check the markup and actions against the
+  spec.
+
+Ruled out, so nobody proposes them again: a card grid for agents (mae prefers
+a table); sortable columns, Pause/Activate and "View errors" row actions; a
+ring on a failing `<tr>` (an inset left bar on the first cell is used
+instead); skill descriptions on the agent skill tiles (name and tier only,
+AGT-3); everything in the Stitch "Reject" list, including web fonts and
+Material Symbols; saving the Stitch export as `.html` (it would fail T1 and
+T4); following the OS color preference for the default theme
+(SPECS ignores it; dark is the default).
 
 ## Gotchas and preferences
 
@@ -155,16 +193,22 @@ being true.
 - Each session starts with no memory of earlier ones. Unpushed work is lost.
   (2026-11-20)
 - The commit that adds `SPECS.md` must touch only `SPECS.md` (P2), and its
-  pull request must hold only that commit. Tick todo.md and rewrite "Now" in a
-  separate pull request after it. (2026-11-20)
+  pull request must hold only that commit. Tick todo.md and add the log entry
+  in a separate pull request after it. (2026-11-20)
 - The two `@context/...` lines in the root `AGENTS.md` must each stay alone on
   a line with no backticks, or Claude Code will not load them. (2026-11-20)
 - Dates written from 2026-11-20 on are UTC (`date -u +%F`), because that is
   what an agent's clock gives. Earlier entries, and anything quoting the time
   of a message from mae, use US Eastern, so an evening message from mae can
   carry the previous day's date. (2026-11-20)
-- If two branches both rewrote the "Now" block, do not merge the two texts:
-  write it again from what is true after the merge. (2026-11-20)
 - mae likes `context/` lean: change an existing file before adding a new one,
   and add no file or routine that a short-lived session will not keep up.
   (2026-11-20)
+- Shared lists and shared status blocks conflict when branches merge in
+  parallel: the old "Now" block in todo.md conflicted on every Phase 5 merge.
+  Anything written per session goes in its own file (a work file, a log
+  entry, a decision). Never add a list of those files anywhere. (2026-12-02)
+- On 2026-12-02 GitHub listed `claude/project-thread-1w9k14` as the repo's
+  default branch, not `main`, so a fresh clone can start on that branch.
+  Always branch from `origin/main`. mae can switch it back under the repo's
+  Settings, Branches. (2026-12-02)

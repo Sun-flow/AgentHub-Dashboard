@@ -5,10 +5,14 @@ sources:
   - mae, chat 2026-11-20
   - mae's memory bank generator v5.4 (uploaded prompt and checker; not kept in the repo)
 updated: 2026-11-20
-status: stable
+status: partly superseded by 2026-12-02-work-files-and-per-entry-log.md
 ---
 
 # Keep context/ and adopt five ideas from mae's memory bank
+
+> **Partly superseded (2026-12-02):** the "Now" block, and leaving out work
+> files and a log folder, were replaced by
+> [2026-12-02-work-files-and-per-entry-log.md](2026-12-02-work-files-and-per-entry-log.md).
 
 **Decision (2026-11-20):** `context/` stays this project's only system for project
 knowledge. It is not converted into a `memory-bank/` folder. Five ideas from

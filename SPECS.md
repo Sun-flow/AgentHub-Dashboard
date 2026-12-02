@@ -363,8 +363,14 @@ and open in a full-width row between that agent's row and the next one.
   - The panel's only child is `<div class="overflow-hidden">` holding
     `<div class="pb-4 pl-15 pr-4 pt-1">` (`pl-15` lines it up with the agent name): a
     label `Skills (<n>)` (`text-xs font-medium uppercase tracking-wide`
-    muted), then a `<ul class="mt-2 flex flex-wrap gap-2">` of skill chips
-    (4.3), one per skill on the agent, in catalog order. An agent with no
+    muted), then a `<ul class="mt-2 grid gap-2 md:grid-cols-2 xl:grid-cols-3">`
+    of skill tiles, one per skill on the agent, in catalog order. Each tile is
+    an `<li class="flex items-center justify-between gap-2 rounded-lg border
+    border-l-4 border-stone-200 border-l-amber-500 bg-white px-3 py-2
+    dark:border-stone-700 dark:border-l-amber-400 dark:bg-stone-900">` with,
+    on one line, the skill name (`text-sm font-medium`) on the left and the
+    skill's minimum-tier badge (plan/tier colors from 4.3) on the right. No
+    description: the panel is for admins, not a catalog. An agent with no
     skills (possible after skill deletes) shows the muted text `No skills
     enabled.` instead of the list.
 - **Toggling.** The chevron and the row click both swap the panel classes and
@@ -457,7 +463,7 @@ listing the names of the agents that have the skill as skill chips, or muted
 `Delete skill?`, body `<Name> will be removed from the catalog and from every
 agent that has it. Past contracts keep their records.` Confirming removes the
 skill from the store and from every agent's skill list, then re-renders: the
-card disappears, the count drops, affected agents' skills rows show one fewer chip
+card disappears, the count drops, affected agents' skills rows show one fewer tile
 (`Skills (<n>)`), and the user detail modal's Skill access list no longer lists
 it. Contract lines that name the skill are unchanged.
 

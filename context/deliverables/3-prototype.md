@@ -18,19 +18,19 @@ fix the spec first (new commit), then build.
 ## Completion checklist
 
 **Constraints**
-- [ ] T1 single `index.html`
-- [ ] T2 Tailwind v4 browser CDN only
-- [ ] T3 no CSS files; one `text/tailwindcss` block with only the dark variant
-- [ ] T4 `grep -rn 'style=' --include='*.html' .` returns nothing
-- [ ] T5 vanilla JS only, no frameworks, jQuery, or build tools
-- [ ] T6 no network calls for data
+- [x] T1 single `index.html`
+- [x] T2 Tailwind v4 browser CDN only
+- [x] T3 no CSS files; one `text/tailwindcss` block with only the dark variant
+- [x] T4 `grep -rn 'style=' --include='*.html' .` returns nothing
+- [x] T5 vanilla JS only, no frameworks, jQuery, or build tools
+- [x] T6 no network calls for data
 - [ ] T7 semantic tags used correctly
 - [ ] T8 usable at desktop (~1280px) and tablet (~768px) widths
 
 **Shell**
-- [ ] L1 sidebar links to all six sections
-- [ ] L2 active-section indicator
-- [ ] L3 dark/light toggle in the top bar
+- [x] L1 sidebar links to all six sections
+- [x] L2 active-section indicator
+- [x] L3 dark/light toggle in the top bar
 
 **Dashboard**
 - [ ] D1.1 four metric cards with the four required metrics

@@ -27,7 +27,11 @@ branch it describes that branch, so it is already true when the branch merges.
 - **Last session (2026-12-02):** built and browser-checked the foundation
   (desktop and tablet, both themes, keyboard, and axe-core with a demo table,
   menu and modal: no violations).
-- **In progress:** nothing half-finished.
+- **In progress:** sections are being built in three parallel branches.
+  Dashboard and User Management are done on `claude/project-thread-rhr6ed`
+  (render checks in `tests/dashboard-users.test.js`; browser-checked at 1280
+  and 768 px, both themes, keyboard, axe-core with a menu, the detail modal
+  and the confirm-delete modal open: no violations, 2026-12-02).
 - **Next action:** build the six sections, in two or three parallel
   branches cut from `main` after this pull request merges (for example
   Dashboard + Users, Agents + Skills, Contracts + Error Log). Then the tablet

@@ -1060,19 +1060,248 @@
     /* #endregion SECTION skills */
 
     /* #region SECTION contracts (SPECS §10) =============================== */
+    // Muted text for every text cell of a past contract (CON-2).
+    const CONTRACT_PAST_TEXT = "text-stone-500 dark:text-stone-400";
+
+    /** CON-1 date cell: "Nov 1, 2026 – Apr 30, 2027"; under lg the end date wraps. */
+    function contractDates(c) {
+      return '<span class="whitespace-nowrap">' + escapeHtml(formatDate(c.start)) + " –</span> " +
+        '<span class="block whitespace-nowrap lg:inline">' + escapeHtml(formatDate(c.end)) + "</span>";
+    }
+
+    /** CON-1: one table row. */
+    function contractRow(c, isLast) {
+      const past = c.status === "Past";
+      const text = past ? " " + CONTRACT_PAST_TEXT : "";
+      const sub = past ? CONTRACT_PAST_TEXT : MUTED;
+      return (
+        '<tr class="' + ROW + '">' +
+        td('<span class="font-medium">' + escapeHtml(c.client) + "</span>" +
+          '<span class="block font-mono text-xs ' + sub + '">' + escapeHtml(c.id) + "</span>", lastRowCorners(isLast, "first") + text) +
+        td(escapeHtml(c.agent) + '<span class="block text-xs lg:hidden ' + sub + '">' + escapeHtml(plural(c.lines.length, "skill")) + "</span>", text.trim()) +
+        td('<div class="flex flex-wrap gap-1">' + c.lines.map((l) => skillChip(l.skillName)).join("") + "</div>", "hidden lg:table-cell") +
+        td(contractDates(c), text.trim()) +
+        td(badge(c.status)) +
+        td(escapeHtml(formatMoney(c.totalPaid)), "text-right font-medium tabular-nums" + text) +
+        td(
+          actionMenu({
+            key: "contract-" + c.id,
+            label: "contract " + c.id,
+            items: [{ action: "view-contract", id: c.id, label: "View detail", icon: "eye" }],
+          }),
+          "w-12 text-right " + lastRowCorners(isLast, "last")
+        ) +
+        "</tr>"
+      );
+    }
+
+    /** CON-4 itemized skills table. */
+    function contractLinesTable(c) {
+      const th = (label, right) => '<th scope="col" class="px-3 py-2 text-xs font-medium uppercase tracking-wide ' + (right ? "text-right" : "text-left") + '">' + label + "</th>";
+      const rows = c.lines
+        .map((l) => {
+          const discounted = l.listPrice > l.soldPrice;
+          return (
+            '<tr class="border-t border-stone-200 dark:border-stone-800">' +
+            '<td class="px-3 py-2">' + escapeHtml(l.skillName) + "</td>" +
+            '<td class="px-3 py-2 text-right tabular-nums">' + escapeHtml(formatMoney(l.listPrice)) + "</td>" +
+            '<td class="px-3 py-2 text-right tabular-nums">' + escapeHtml(formatMoney(l.soldPrice)) + "</td>" +
+            '<td class="px-3 py-2 text-right tabular-nums ' + (discounted ? "text-rose-700 dark:text-rose-400" : MUTED) + '">' + escapeHtml(formatDiscount(l)) + "</td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+      return (
+        '<div class="overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800">' +
+        '<table class="w-full text-sm" aria-labelledby="contract-lines-title">' +
+        '<thead class="bg-stone-50 text-stone-500 dark:bg-stone-800/60 dark:text-stone-400"><tr>' +
+        th("Skill") + th("List price", true) + th("Sold price", true) + th("Discount", true) +
+        "</tr></thead><tbody>" + rows + "</tbody></table></div>"
+      );
+    }
+
+    /** CON-4 totals block: Full price, Discounts & coupons, Total paid. */
+    function contractTotalsBlock(c) {
+      const t = contractTotals(c);
+      const row = (label, value, classes = "") =>
+        '<div class="flex justify-between gap-6 ' + classes + '"><dt>' + escapeHtml(label) + '</dt><dd class="tabular-nums">' + escapeHtml(value) + "</dd></div>";
+      return (
+        '<dl class="ml-auto w-full max-w-xs space-y-1 text-sm">' +
+        row("Full price", formatMoney(t.full)) +
+        row("Discounts & coupons", t.discount > 0 ? "−" + formatMoney(t.discount) : formatMoney(0), "text-rose-700 dark:text-rose-400") +
+        row("Total paid", formatMoney(t.paid), "mt-2 border-t border-stone-200 pt-2 text-base font-semibold dark:border-stone-800") +
+        "</dl>"
+      );
+    }
+
+    function openContractModal(id) {
+      const c = findById(store.contracts, id);
+      if (!c) return;
+      openModal({
+        title: "Contract " + c.id,
+        badge: badge(c.status),
+        subtitle: c.client + " · " + c.agent,
+        wide: true,
+        body:
+          detailList([
+            ["Client", escapeHtml(c.client)],
+            ["Agent", escapeHtml(c.agent)],
+            ["Start date", escapeHtml(formatDate(c.start))],
+            ["End date", escapeHtml(formatDate(c.end))],
+            ["Term", escapeHtml(formatTerm(c.term))],
+            ["Billed on", escapeHtml(formatDate(c.start))],
+            ["Status", badge(c.status)],
+          ]) +
+          '<div class="space-y-3">' +
+          '<h4 id="contract-lines-title" class="text-sm font-semibold">Contracted skills</h4>' +
+          contractLinesTable(c) + contractTotalsBlock(c) +
+          (c.discountNote ? '<p class="text-xs ' + MUTED + '">Discount note: ' + escapeHtml(c.discountNote) + "</p>" : "") +
+          "</div>",
+      });
+    }
+
     sections.contracts = {
       render(body) {
-        body.innerHTML = emptyState("Agent Contracts is built in the next step.");
+        const list = store.contracts;
+        body.innerHTML = dataTable({
+          caption: "Agent contracts",
+          columns: [
+            { label: "Client" },
+            { label: "Agent" },
+            { label: "Skills", className: "hidden lg:table-cell" },
+            { label: "Dates" },
+            { label: "Status" },
+            { label: "Amount paid", className: "text-right whitespace-nowrap" },
+            { label: "Actions", srOnly: true, className: "w-12" },
+          ],
+          rows: list.map((c, i) => contractRow(c, i === list.length - 1)),
+        });
       },
     };
+
+    Object.assign(actions, {
+      "view-contract"(id) {
+        openContractModal(id);
+      },
+    });
     /* #endregion SECTION contracts */
 
     /* #region SECTION errors (SPECS §11) ================================== */
+    const SEVERITIES = ["Critical", "Error", "Warning", "Info"];
+    // ERR-5: a resolved row is darkened with colors, never opacity.
+    const RESOLVED_ROW = "border-t border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-950";
+    const RESOLVED_TEXT = "text-stone-600 dark:text-stone-400";
+
+    /** ERR-2: the type badge is colored by severity and titled with it. */
+    const errorTypeBadge = (e) => badge(e.type, { color: e.severity, title: e.severity });
+
+    /** ERR-1 timestamp: on one line from lg, date and time on two lines below it. */
+    function errorTimestamp(ts) {
+      const i = ts.indexOf(" ");
+      return (
+        '<span class="block whitespace-nowrap lg:inline">' + escapeHtml(ts.slice(0, i)) + "</span> " +
+        '<span class="block whitespace-nowrap lg:inline">' + escapeHtml(ts.slice(i + 1)) + "</span>"
+      );
+    }
+
+    /** ERR-1: one table row. */
+    function errorRow(e, isLast) {
+      const text = e.resolved ? " " + RESOLVED_TEXT : "";
+      return (
+        '<tr class="' + (e.resolved ? RESOLVED_ROW : ROW) + '">' +
+        td(errorTimestamp(e.timestamp), "font-mono text-xs " + lastRowCorners(isLast, "first") + text) +
+        td(escapeHtml(e.agent), "font-medium" + text) +
+        td(errorTypeBadge(e)) +
+        td(badge(e.severity), "hidden lg:table-cell") +
+        td(escapeHtml(e.description) + (e.resolved ? " " + badge("Resolved") : ""), "break-words" + text) +
+        td(
+          actionMenu({
+            key: "error-" + e.id,
+            label: "error " + e.id,
+            items: [
+              { action: "view-error", id: e.id, label: "View detail", icon: "eye" },
+              e.resolved
+                ? { action: "resolve-error", id: e.id, label: "Resolved", icon: "check-circle", disabled: true }
+                : { action: "resolve-error", id: e.id, label: "Mark as resolved", icon: "check-circle" },
+            ],
+          }),
+          "w-12 text-right " + lastRowCorners(isLast, "last")
+        ) +
+        "</tr>"
+      );
+    }
+
+    /** ERR-2 legend: the four severity colors, named. */
+    function severityLegend() {
+      return (
+        '<div class="flex flex-wrap items-center gap-2 text-xs ' + MUTED + '">' +
+        "<span>Severity colors:</span>" + SEVERITIES.map((s) => badge(s)).join("") +
+        "</div>"
+      );
+    }
+
+    function openErrorModal(id) {
+      const e = findById(store.errors, id);
+      if (!e) return;
+      openModal({
+        title: e.id + " · " + e.type,
+        badge: badge(e.severity),
+        subtitle: e.agent + " · " + e.timestamp,
+        wide: true,
+        body:
+          '<p class="text-sm">' + escapeHtml(e.description) + "</p>" +
+          detailList([
+            ["Error ID", escapeHtml(e.id)],
+            ["Agent", escapeHtml(e.agent)],
+            ["Type", errorTypeBadge(e)],
+            ["Severity", badge(e.severity)],
+            ["Timestamp", escapeHtml(e.timestamp)],
+            ["Status", e.resolved ? "Resolved" : "Open"],
+          ]) +
+          '<div><h4 class="text-sm font-semibold">Full trace</h4>' +
+          '<pre class="mt-2 max-h-72 overflow-auto rounded-lg bg-stone-950 p-4 font-mono text-xs leading-relaxed text-stone-100 dark:ring-1 dark:ring-stone-800">' +
+          escapeHtml(e.trace) + "</pre></div>",
+        footer: button("Close") + (e.resolved ? "" : button("Mark as resolved", { action: "resolve-error", id: e.id, kind: "primary" })),
+      });
+    }
+
     sections.errors = {
       render(body) {
-        body.innerHTML = emptyState("The Error Log is built in the next step.");
+        const list = store.errors;
+        body.innerHTML =
+          severityLegend() +
+          dataTable({
+            caption: "Error log",
+            columns: [
+              { label: "Timestamp" },
+              { label: "Agent" },
+              { label: "Type" },
+              { label: "Severity", className: "hidden lg:table-cell" },
+              { label: "Description" },
+              { label: "Actions", srOnly: true, className: "w-12" },
+            ],
+            rows: list.map((e, i) => errorRow(e, i === list.length - 1)),
+          });
       },
     };
+
+    Object.assign(actions, {
+      "view-error"(id) {
+        openErrorModal(id);
+      },
+      // ERR-5 / 13.6: no confirmation; from the menu or the modal.
+      "resolve-error"(id) {
+        const e = findById(store.errors, id);
+        if (!e || e.resolved) return;
+        e.resolved = true;
+        renderAll();
+        if (modalState.open) closeModal();
+        else {
+          const trigger = document.getElementById("trigger-error-" + id);
+          if (trigger) trigger.focus();
+        }
+      },
+    });
     /* #endregion SECTION errors */
 
     /* #region BOOT ======================================================= */

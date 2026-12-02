@@ -8,30 +8,29 @@ This block is the only place the project's status is written. Rewrite it
 before you stop (routine in [setup.md](setup.md)); do not append to it. On a
 branch it describes that branch, so it is already true when the branch merges.
 
-- **State:** Phase 5 has started. `index.html` holds the foundation: the page
-  shell (sidebar, top bar, six `<section>`s with headers and counts, skip
-  link, theme toggle and hash navigation), the shared components (badge,
-  skill chip, `⋮` action dropdown, data table, empty state, metric card, tier
-  lock, detail list, buttons, modal, confirm-delete modal), and the whole
-  store from `SPECS.md` §14 with the derived values and formatting from §15.
-  Each section renders a one-line placeholder for now.
-  `tests/foundation.test.js` checks the constraints, the shell markup, the
-  store and the derived numbers (34 tests, `node --test`).
+- **State:** Phase 5, sections in progress. This branch builds Agent
+  Contracts (SPECS §10) and the Error Log (§11) inside their own regions of
+  `index.html`; the foundation (PR #10) is on `main`. Dashboard + Users and
+  Agents + Skills are being built on two other branches in parallel.
 - **How the sections are added:** each section owns two marked regions in
   `index.html`, its `<section>` in the markup (`SECTION n: …` comments) and
   `/* #region SECTION <id> */` in the script. A region sets
   `sections.<id>.render(body)` and adds its click handlers with
   `Object.assign(actions, { … })`, using the action names in SPECS 13.1.7.
   Shared code goes in COMPONENTS; anything a section adds there should be
-  generic. The script's header comment describes the layout.
-- **Last session (2026-12-02):** built and browser-checked the foundation
-  (desktop and tablet, both themes, keyboard, and axe-core with a demo table,
-  menu and modal: no violations).
-- **In progress:** nothing half-finished.
-- **Next action:** build the six sections, in two or three parallel
-  branches cut from `main` after this pull request merges (for example
-  Dashboard + Users, Agents + Skills, Contracts + Error Log). Then the tablet
-  and accessibility passes on the finished page.
+  generic. `tests/contracts-errors.test.js` shows how to test a section: it
+  runs the page script in a vm with a small DOM stand-in and reads the
+  rendered markup.
+- **Last session (2026-12-02):** built Contracts (table, past rows muted,
+  View detail breakdown with itemized list/sold/discount and totals) and the
+  Error Log (severity legend, type and severity badges, trace modal, Mark as
+  resolved from the menu or the modal, rows darkened in place). Browser-checked
+  at 1280px and 768px in both themes: menus on the last row, modals, Escape,
+  backdrop, focus return, keyboard resolve, and axe-core with no violations.
+- **In progress:** nothing half-finished on this branch.
+- **Next action:** merge the three section branches (this "Now" block will
+  conflict between them; keep the newest facts from each), then the tablet
+  and accessibility passes on the finished page, then Phase 6.
 - **Waiting on mae:** merging this pull request.
 - **Tried and ruled out:** a card grid for agents (mae prefers a table).
   Sortable columns, Pause/Activate and "View errors" row actions. A ring on a
@@ -39,7 +38,7 @@ branch it describes that branch, so it is already true when the branch merges.
   Everything in the Stitch "Reject" list, including web fonts and Material
   Symbols. Saving the Stitch export as `.html` (it would fail T1 and T4).
 - **Last verified:** `python3 context/check.py` printed "0 failed" and
-  `node --test` passed 34 of 34 on this branch (2026-12-02).
+  `node --test` passed 51 of 51 on this branch (2026-12-02).
 
 ## Plan
 

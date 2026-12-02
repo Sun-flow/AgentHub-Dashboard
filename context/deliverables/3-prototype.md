@@ -65,23 +65,23 @@ fix the spec first (new commit), then build.
 - [ ] D4.7 minimum tier shown; modal has no price or contracts
 
 **Agent Contracts**
-- [ ] D5.1 table, ≥4 contracts, all required columns
-- [ ] D5.2 active and past contracts both present
-- [ ] D5.3 `⋮` dropdown with View detail only
-- [ ] D5.4 View detail → breakdown modal with itemized skill prices
-- [ ] D5.5 modal closes via button and backdrop
-- [ ] D5.6 names, skills, and totals consistent
-- [ ] D5.7 list price and sold price per skill shown
+- [x] D5.1 table, ≥4 contracts, all required columns
+- [x] D5.2 active and past contracts both present
+- [x] D5.3 `⋮` dropdown with View detail only
+- [x] D5.4 View detail → breakdown modal with itemized skill prices
+- [x] D5.5 modal closes via button and backdrop
+- [x] D5.6 names, skills, and totals consistent
+- [x] D5.7 list price and sold price per skill shown
 
 **Error Log**
-- [ ] D6.1 ≥6 entries with timestamp, agent, type badge, description
-- [ ] D6.2 color-coded badges by type or severity
-- [ ] D6.3 `⋮` dropdown: View detail, Mark as resolved
-- [ ] D6.4 View detail → full error trace modal
-- [ ] D6.5 modal closes via button and backdrop
-- [ ] D6.6 agent names match
-- [ ] D6.7 resolved entries darkened in place
-- [ ] D6.8 severity colors as agreed (Warning is yellow, Q16)
+- [x] D6.1 ≥6 entries with timestamp, agent, type badge, description
+- [x] D6.2 color-coded badges by type or severity
+- [x] D6.3 `⋮` dropdown: View detail, Mark as resolved
+- [x] D6.4 View detail → full error trace modal
+- [x] D6.5 modal closes via button and backdrop
+- [x] D6.6 agent names match
+- [x] D6.7 resolved entries darkened in place
+- [x] D6.8 severity colors as agreed (Warning is yellow, Q16)
 
 **Global**
 - [ ] X1 dark mode covers everything (sections, tables, badges, dropdowns, modals)

@@ -33,18 +33,18 @@ fix the spec first (new commit), then build.
 - [x] L3 dark/light toggle in the top bar
 
 **Dashboard**
-- [ ] D1.1 four metric cards with the four required metrics
-- [ ] D1.2 each card has icon, label, value
-- [ ] D1.3 full-width weekly chart placeholder below cards
-- [ ] D1.4 counts match agent data
-- [ ] D1.5 discount losses = full-price total − sold total
+- [x] D1.1 four metric cards with the four required metrics
+- [x] D1.2 each card has icon, label, value
+- [x] D1.3 full-width weekly chart placeholder below cards
+- [x] D1.4 counts match agent data
+- [x] D1.5 discount losses = full-price total − sold total
 
 **User Management**
-- [ ] D2.1 table, ≥5 users, name/email/plan/status badge
-- [ ] D2.2 `⋮` dropdown: View detail, Delete
-- [ ] D2.3 View detail → full user record modal
-- [ ] D2.4 modal closes via button and backdrop
-- [ ] D2.5 tier-locked skills greyed with lock icon + tier name
+- [x] D2.1 table, ≥5 users, name/email/plan/status badge
+- [x] D2.2 `⋮` dropdown: View detail, Delete
+- [x] D2.3 View detail → full user record modal
+- [x] D2.4 modal closes via button and backdrop
+- [x] D2.5 tier-locked skills greyed with lock icon + tier name
 
 **Agent Management**
 - [ ] D3.1 ≥4 agents with name, owner, status badge, skill list

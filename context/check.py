@@ -17,13 +17,17 @@ WARN lines need a look but do not fail. What it checks:
    checklist in deliverables/.
 5. Every question number (Q1 ...) mentioned anywhere has a row in
    open-questions.md.
-6. todo.md has a dated "Now" block, and no commits have landed since it
-   was last updated.
+6. Entries in context/log/ are named <YYYY-MM-DD-HHMM>-<slug>.md, work
+   files in context/work/ are named for a branch and start with a "# goal"
+   line, and no work file is left on origin/main (a closing commit deletes
+   it). On a branch with commits beyond origin/main, it reminds you when
+   neither a work file nor a new log entry has been added.
 7. Nothing is committed on a local main that is not on origin/main: work
    goes on a branch and reaches main through a pull request.
 
 It also lists (INFO) every branch on GitHub that has not been merged into
-main, so a new session sees work in flight. Run `git fetch origin --prune`
+main, with the goal line of its work file, so a new session sees work in
+flight. Run `git fetch origin --prune`
 first, or the list and the history checks can be out of date.
 """
 
@@ -43,7 +47,8 @@ DOD_ROW = re.compile(r"^\|\s*([PSTLXW]\d+|D\d\.\d+)\s*\|")
 Q_ID = re.compile(r"\bQ\d+\b")
 Q_ROW = re.compile(r"^\|\s*(Q\d+)\s*\|")
 CHECKBOX = re.compile(r"^\s*- \[[ xX]\]")
-NOW = re.compile(r"^## Now\b.*\b\d{4}-\d{2}-\d{2}\b", re.MULTILINE)
+LOG_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+WORK_NAME = re.compile(r"^[A-Za-z0-9._-]+\.md$")
 
 fails, warns, infos = [], [], []
 
@@ -160,17 +165,39 @@ def check_ids(files):
                 fails.append(f"{rel(path)}:{number}: {unknown} has no row in open-questions.md.")
 
 
-def check_handoff():
-    todo = CTX / "todo.md"
-    if not NOW.search(todo.read_text(encoding="utf-8")):
-        warns.append('context/todo.md has no dated "## Now (updated YYYY-MM-DD)" block. Write one before you stop.')
-    last = git("log", "-1", "--format=%H", "--", "context/todo.md")
-    since = git("log", "--no-merges", "--format=%h %s", f"{last}..HEAD") if last else None
-    if since:
-        subjects = since.splitlines()
-        warns.append(f"{len(subjects)} commit(s) since context/todo.md was last updated: "
-                     + "; ".join(subjects[:5]) + ("; ..." if len(subjects) > 5 else "")
-                     + ". Check that its Now block and checkboxes still describe the repo.")
+def work_name(branch):
+    """The work file name for a branch: every character but letters, digits, . _ - becomes -."""
+    return re.sub(r"[^A-Za-z0-9._-]", "-", branch) + ".md"
+
+
+def check_entries():
+    log, work = CTX / "log", CTX / "work"
+    for path in sorted(log.glob("*")) if log.is_dir() else []:
+        if path.name != "README.md" and not LOG_NAME.match(path.name):
+            fails.append(f"{rel(path)}: a log entry is named <YYYY-MM-DD-HHMM>-<slug>.md (UTC, lowercase "
+                         "words joined by dashes). Rename it.")
+    for path in sorted(work.glob("*")) if work.is_dir() else []:
+        if path.name == "README.md":
+            continue
+        if not WORK_NAME.match(path.name):
+            fails.append(f"{rel(path)}: a work file is named for its branch (see context/work/README.md).")
+        elif not path.read_text(encoding="utf-8").startswith("# "):
+            fails.append(f"{rel(path)}: a work file starts with a '# <goal>' line, which check.py shows to "
+                         "other sessions.")
+    if git("rev-parse", "--verify", "-q", "origin/main") is None:
+        return
+    on_main = [n for n in (git("ls-tree", "--name-only", "origin/main", "context/work/") or "").splitlines()
+               if not n.endswith("/README.md")]
+    for name in on_main:
+        warns.append(f"{name} is on main, so a branch merged without its closing commit. Check that its work "
+                     "is done, add a log entry if it has none, and delete the file on your branch.")
+    here = git("rev-parse", "--abbrev-ref", "HEAD")
+    if here in (None, "HEAD", "main") or not git("rev-list", "origin/main..HEAD"):
+        return
+    added = git("diff", "--name-only", "--diff-filter=A", "origin/main...HEAD", "--", "context/log/") or ""
+    if not (work / work_name(here)).is_file() and not added.strip():
+        warns.append(f"This branch has commits beyond main but neither context/work/{work_name(here)} nor a "
+                     "new log entry. Claim the work with a work file, or add a log entry in the closing commit.")
 
 
 def check_branches():
@@ -189,8 +216,14 @@ def check_branches():
         name = ref.removeprefix("refs/remotes/")
         if name in ("origin/HEAD", f"origin/{here}"):
             continue
-        infos.append(f"Unmerged branch {name} (last commit {date}: {subject}). If it covers your task, continue "
-                     f"it; its handoff is `git show {name}:context/todo.md`.")
+        branch = name.removeprefix("origin/")
+        goal = git("show", f"{name}:context/work/{work_name(branch)}")
+        if goal:
+            what = f"goal: {goal.splitlines()[0].lstrip('# ').strip()}; handoff: " \
+                   f"`git show {name}:context/work/{work_name(branch)}`"
+        else:
+            what = f"no work file; last commit {date}: {subject}"
+        infos.append(f"Unmerged branch {name} ({what}). If it covers your task or your section, read it first.")
 
 
 def main():
@@ -204,7 +237,7 @@ def main():
     linked = check_links(pointer + files)
     check_index(files, linked)
     check_ids(notes)
-    check_handoff()
+    check_entries()
     check_branches()
     for line in fails:
         print(f"FAIL  {line}")

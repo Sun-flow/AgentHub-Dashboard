@@ -8,7 +8,7 @@ matters, use the default and say so in `SPECS.md`.
 
 | # | Question | Proposed default | Affects |
 | --- | --- | --- | --- |
-| — | None open. | — | — |
+| Q16 | Visual palette after the Stitch proposal: keep the spec's slate neutrals and indigo primary, or switch to Stitch's warm cream surfaces and amber-brown primary (Tailwind `stone` + `amber-700`)? See [design/stitch-proposal.md](design/stitch-proposal.md). | Keep slate and indigo: an amber primary would look like the agreed amber Warning and orange Error badges (Q7). | `SPECS.md` §4.1, §4.3, every color class |
 
 ## Answered
 

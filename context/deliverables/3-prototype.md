@@ -33,18 +33,18 @@ fix the spec first (new commit), then build.
 - [x] L3 dark/light toggle in the top bar
 
 **Dashboard**
-- [ ] D1.1 four metric cards with the four required metrics
-- [ ] D1.2 each card has icon, label, value
-- [ ] D1.3 full-width weekly chart placeholder below cards
-- [ ] D1.4 counts match agent data
-- [ ] D1.5 discount losses = full-price total − sold total
+- [x] D1.1 four metric cards with the four required metrics
+- [x] D1.2 each card has icon, label, value
+- [x] D1.3 full-width weekly chart placeholder below cards
+- [x] D1.4 counts match agent data
+- [x] D1.5 discount losses = full-price total − sold total
 
 **User Management**
-- [ ] D2.1 table, ≥5 users, name/email/plan/status badge
-- [ ] D2.2 `⋮` dropdown: View detail, Delete
-- [ ] D2.3 View detail → full user record modal
-- [ ] D2.4 modal closes via button and backdrop
-- [ ] D2.5 tier-locked skills greyed with lock icon + tier name
+- [x] D2.1 table, ≥5 users, name/email/plan/status badge
+- [x] D2.2 `⋮` dropdown: View detail, Delete
+- [x] D2.3 View detail → full user record modal
+- [x] D2.4 modal closes via button and backdrop
+- [x] D2.5 tier-locked skills greyed with lock icon + tier name
 
 **Agent Management**
 - [x] D3.1 ≥4 agents with name, owner, status badge, skill list
@@ -65,23 +65,23 @@ fix the spec first (new commit), then build.
 - [x] D4.7 minimum tier shown; modal has no price or contracts
 
 **Agent Contracts**
-- [ ] D5.1 table, ≥4 contracts, all required columns
-- [ ] D5.2 active and past contracts both present
-- [ ] D5.3 `⋮` dropdown with View detail only
-- [ ] D5.4 View detail → breakdown modal with itemized skill prices
-- [ ] D5.5 modal closes via button and backdrop
-- [ ] D5.6 names, skills, and totals consistent
-- [ ] D5.7 list price and sold price per skill shown
+- [x] D5.1 table, ≥4 contracts, all required columns
+- [x] D5.2 active and past contracts both present
+- [x] D5.3 `⋮` dropdown with View detail only
+- [x] D5.4 View detail → breakdown modal with itemized skill prices
+- [x] D5.5 modal closes via button and backdrop
+- [x] D5.6 names, skills, and totals consistent
+- [x] D5.7 list price and sold price per skill shown
 
 **Error Log**
-- [ ] D6.1 ≥6 entries with timestamp, agent, type badge, description
-- [ ] D6.2 color-coded badges by type or severity
-- [ ] D6.3 `⋮` dropdown: View detail, Mark as resolved
-- [ ] D6.4 View detail → full error trace modal
-- [ ] D6.5 modal closes via button and backdrop
-- [ ] D6.6 agent names match
-- [ ] D6.7 resolved entries darkened in place
-- [ ] D6.8 severity colors as agreed (Warning is yellow, Q16)
+- [x] D6.1 ≥6 entries with timestamp, agent, type badge, description
+- [x] D6.2 color-coded badges by type or severity
+- [x] D6.3 `⋮` dropdown: View detail, Mark as resolved
+- [x] D6.4 View detail → full error trace modal
+- [x] D6.5 modal closes via button and backdrop
+- [x] D6.6 agent names match
+- [x] D6.7 resolved entries darkened in place
+- [x] D6.8 severity colors as agreed (Warning is yellow, Q16)
 
 **Global**
 - [ ] X1 dark mode covers everything (sections, tables, badges, dropdowns, modals)

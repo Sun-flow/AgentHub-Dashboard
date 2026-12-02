@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentHub Admin</title>
+  <script>
+    // 13.4.3: apply the saved theme before first paint. The OS preference is ignored.
+    try {
+      if (localStorage.getItem("agenthub-theme") === "dark") document.documentElement.classList.add("dark");
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+  <a href="#main" data-action="skip" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] rounded-lg bg-white px-4 py-2 text-sm font-medium text-amber-800 shadow-lg dark:bg-stone-900 dark:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">Skip to content</a>
+
+  <div class="flex min-h-screen">
+    <!-- ================================================================
+         SHELL: sidebar (SHELL-2, SHELL-3). Owned by the foundation.
+         ================================================================ -->
+    <aside class="sticky top-0 flex h-screen w-20 shrink-0 flex-col border-r border-stone-200 bg-white lg:w-64 dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex h-16 items-center justify-center gap-3 px-4 lg:justify-start lg:px-5">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-amber-700 text-white"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"/></svg></span>
+        <span class="hidden lg:block">
+          <span class="block font-semibold">AgentHub</span>
+          <span class="block text-xs text-stone-500 dark:text-stone-400">Admin</span>
+        </span>
+      </div>
+      <nav aria-label="Primary">
+        <ul class="space-y-1 px-3 py-4">
+          <li><a href="#dashboard" data-action="nav" data-id="dashboard" title="Dashboard" class="flex items-center justify-center gap-3 rounded-lg px-3 py-2 text-sm font-medium lg:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg><span class="sr-only lg:not-sr-only">Dashboard</span></a></li>
+          <li><a href="#users" data-action="nav" data-id="users" title="User Management" class="flex items-center justify-center gap-3 rounded-lg px-3 py-2 text-sm font-medium lg:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg><span class="sr-only lg:not-sr-only">User Management</span></a></li>
+          <li><a href="#agents" data-action="nav" data-id="agents" title="Agent Management" class="flex items-center justify-center gap-3 rounded-lg px-3 py-2 text-sm font-medium lg:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"/></svg><span class="sr-only lg:not-sr-only">Agent Management</span></a></li>
+          <li><a href="#skills" data-action="nav" data-id="skills" title="Skills" class="flex items-center justify-center gap-3 rounded-lg px-3 py-2 text-sm font-medium lg:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"/></svg><span class="sr-only lg:not-sr-only">Skills</span></a></li>
+          <li><a href="#contracts" data-action="nav" data-id="contracts" title="Agent Contracts" class="flex items-center justify-center gap-3 rounded-lg px-3 py-2 text-sm font-medium lg:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg><span class="sr-only lg:not-sr-only">Agent Contracts</span></a></li>
+          <li><a href="#errors" data-action="nav" data-id="errors" title="Error Log" class="flex items-center justify-center gap-3 rounded-lg px-3 py-2 text-sm font-medium lg:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg><span class="sr-only lg:not-sr-only">Error Log</span></a></li>
+        </ul>
+      </nav>
+      <p class="mt-auto hidden px-6 py-4 text-xs text-stone-500 lg:block dark:text-stone-400">Prototype · hardcoded data</p>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <!-- ================================================================
+           SHELL: top bar (SHELL-4). Owned by the foundation.
+           ================================================================ -->
+      <header class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-stone-200 bg-white px-6 dark:border-stone-800 dark:bg-stone-900">
+        <p class="text-sm">
+          <span class="text-stone-500 dark:text-stone-400">AgentHub Admin</span>
+          <span class="mx-1.5 text-stone-500 dark:text-stone-400" aria-hidden="true">/</span>
+          <span id="breadcrumb-current" class="font-medium">Dashboard</span>
+        </p>
+        <div class="flex items-center gap-4">
+          <button type="button" id="theme-toggle" data-action="toggle-theme" aria-pressed="false" aria-label="Switch to dark mode" class="inline-flex size-9 items-center justify-center rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:border-stone-800 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="size-5 dark:hidden"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="hidden size-5 dark:block"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg></button>
+          <div class="flex items-center gap-3">
+            <span class="flex size-8 items-center justify-center rounded-full bg-amber-700 text-xs font-semibold text-white" aria-hidden="true">JL</span>
+            <span class="sr-only lg:hidden">Jordan Lee, Platform admin</span>
+            <span class="hidden lg:block">
+              <span class="block text-sm font-medium">Jordan Lee</span>
+              <span class="block text-xs text-stone-500 dark:text-stone-400">Platform admin</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="flex-1 p-6">
+        <h1 class="sr-only">AgentHub Admin</h1>
+
+        <!-- ================================================================
+             SECTION 1: Dashboard (SPECS §6). Static markup for this section
+             goes inside this <section>; data-driven markup is rendered into
+             [data-section-body] by sections.dashboard.render() in the script.
+             ================================================================ -->
+        <section id="dashboard" aria-labelledby="dashboard-title" class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div>
+              <h2 id="dashboard-title" tabindex="-1" class="rounded text-2xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">Dashboard</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Platform health for November 2026.</p>
+            </div>
+          </div>
+          <div data-section-body="dashboard" class="space-y-6"></div>
+        </section>
+        <!-- END SECTION 1: Dashboard -->
+
+        <!-- ================================================================
+             SECTION 2: User Management (SPECS §7)
+             ================================================================ -->
+        <section id="users" aria-labelledby="users-title" class="hidden space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div>
+              <h2 id="users-title" tabindex="-1" class="rounded text-2xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">User Management</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">People registered on AgentHub, by client company.</p>
+            </div>
+            <p data-count="users" class="text-sm text-stone-500 dark:text-stone-400"></p>
+          </div>
+          <div data-section-body="users" class="space-y-6"></div>
+        </section>
+        <!-- END SECTION 2: User Management -->
+
+        <!-- ================================================================
+             SECTION 3: Agent Management (SPECS §8)
+             ================================================================ -->
+        <section id="agents" aria-labelledby="agents-title" class="hidden space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div>
+              <h2 id="agents-title" tabindex="-1" class="rounded text-2xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">Agent Management</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Every agent on the platform, who runs it, and what it can do.</p>
+            </div>
+            <p data-count="agents" class="text-sm text-stone-500 dark:text-stone-400"></p>
+          </div>
+          <div data-section-body="agents" class="space-y-6"></div>
+        </section>
+        <!-- END SECTION 3: Agent Management -->
+
+        <!-- ================================================================
+             SECTION 4: Skills (SPECS §9)
+             ================================================================ -->
+        <section id="skills" aria-labelledby="skills-title" class="hidden space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div>
+              <h2 id="skills-title" tabindex="-1" class="rounded text-2xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">Skills</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">The catalog of capabilities that can be enabled on agents.</p>
+            </div>
+            <p data-count="skills" class="text-sm text-stone-500 dark:text-stone-400"></p>
+          </div>
+          <div data-section-body="skills" class="space-y-6"></div>
+        </section>
+        <!-- END SECTION 4: Skills -->
+
+        <!-- ================================================================
+             SECTION 5: Agent Contracts (SPECS §10)
+             ================================================================ -->
+        <section id="contracts" aria-labelledby="contracts-title" class="hidden space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div>
+              <h2 id="contracts-title" tabindex="-1" class="rounded text-2xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">Agent Contracts</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Active and past rental contracts between clients and agents.</p>
+            </div>
+            <p data-count="contracts" class="text-sm text-stone-500 dark:text-stone-400"></p>
+          </div>
+          <div data-section-body="contracts" class="space-y-6"></div>
+        </section>
+        <!-- END SECTION 5: Agent Contracts -->
+
+        <!-- ================================================================
+             SECTION 6: Error Log (SPECS §11)
+             ================================================================ -->
+        <section id="errors" aria-labelledby="errors-title" class="hidden space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div>
+              <h2 id="errors-title" tabindex="-1" class="rounded text-2xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400">Error Log</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Execution errors reported by agents, newest first.</p>
+            </div>
+            <p data-count="errors" class="text-sm text-stone-500 dark:text-stone-400"></p>
+          </div>
+          <div data-section-body="errors" class="space-y-6"></div>
+        </section>
+        <!-- END SECTION 6: Error Log -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       SHARED MODAL ROOT (12.5). Filled by openModal(); never edit by hand.
+       ================================================================ -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+
+  <script>
+    "use strict";
+
+    /* ==================================================================
+       HOW THIS SCRIPT IS ORGANIZED
+
+       PURE        store (SPECS §14), derived values and formatting (§15).
+                   No DOM access: tests/foundation.test.js evaluates it.
+       ICONS       Heroicons v2 outline paths and icon().
+       COMPONENTS  badge, skill chip, action dropdown, data table, empty
+                   state, metric card, tier lock, detail list, buttons,
+                   modal, confirm-delete modal (SPECS §12).
+       SHELL       navigation, theme, skip link, section counts,
+                   renderAll(), and the one document click and keydown
+                   listeners (§13).
+       SECTIONS    one region per section. Each region sets
+                   sections.<id>.render() and adds its handlers to
+                   `actions`. Work on a section stays inside its region
+                   (and its <section> in the markup above).
+       BOOT        first render.
+       ================================================================== */
+
+    /* #region PURE */
+    const TODAY = "2026-11-20"; // A10: "today" is fixed
+    const CURRENT_MONTH = "2026-11";
+    const TIERS = ["Starter", "Pro", "Enterprise"];
+
+    const clients = [
+      { id: "northwind", name: "Northwind Logistics", tier: "Enterprise" },
+      { id: "brightpath", name: "Brightpath Health", tier: "Pro" },
+      { id: "cobalt", name: "Cobalt Legal", tier: "Pro" },
+      { id: "lumen", name: "Lumen Retail", tier: "Starter" },
+    ];
+
+    const users = [
+      { id: "U-101", name: "Maya Chen", email: "maya.chen@northwind.example", company: "Northwind Logistics", role: "Operations Director", plan: "Enterprise", status: "Active", joined: "2025-02-03", lastActive: "2026-11-19 21:04 UTC" },
+      { id: "U-102", name: "Priya Nair", email: "priya.nair@northwind.example", company: "Northwind Logistics", role: "Data Analyst", plan: "Enterprise", status: "Invited", joined: "2026-11-17", lastActive: null },
+      { id: "U-103", name: "Daniel Okafor", email: "daniel.okafor@brightpath.example", company: "Brightpath Health", role: "Patient Support Lead", plan: "Pro", status: "Active", joined: "2025-06-12", lastActive: "2026-11-19 18:30 UTC" },
+      { id: "U-104", name: "James Whitfield", email: "james.whitfield@cobaltlegal.example", company: "Cobalt Legal", role: "Paralegal Manager", plan: "Pro", status: "Suspended", joined: "2025-09-08", lastActive: "2026-10-02 10:15 UTC" },
+      { id: "U-105", name: "Sofia Ramirez", email: "sofia.ramirez@lumenretail.example", company: "Lumen Retail", role: "E-commerce Manager", plan: "Starter", status: "Active", joined: "2026-05-20", lastActive: "2026-11-19 16:48 UTC" },
+      { id: "U-106", name: "Tom Becker", email: "tom.becker@lumenretail.example", company: "Lumen Retail", role: "Customer Service Rep", plan: "Starter", status: "Active", joined: "2026-07-01", lastActive: "2026-11-18 09:12 UTC" },
+    ];
+
+    const skills = [
+      {
+        id: "S-01", name: "Email Drafting", category: "Communication", icon: "envelope", minTier: "Starter", monthlyPrice: 1200.0,
+        description: "Writes and replies to business emails in the client's tone of voice.",
+        details: "Drafts new emails and replies from a short instruction or an incoming message. Matches the client's tone guide, adds the required signature and footer, and leaves every draft for a person to approve unless auto-send is enabled.",
+      },
+      {
+        id: "S-02", name: "Scheduling", category: "Communication", icon: "calendar-days", minTier: "Starter", monthlyPrice: 900.0,
+        description: "Books, moves, and confirms meetings through a connected calendar.",
+        details: "Connects to the client's calendar to find free slots, send invitations, reschedule, and confirm attendance. Respects working hours and time zones, and never double-books a slot.",
+      },
+      {
+        id: "S-03", name: "Ticket Triage", category: "Support", icon: "inbox-stack", minTier: "Pro", monthlyPrice: 1800.0,
+        description: "Reads incoming support tickets, tags them, and routes them to the right queue.",
+        details: "Classifies each new support ticket by topic, urgency, and sentiment, applies tags, and routes it to the right queue in the client's helpdesk. Flags anything that looks like an outage or a legal risk for a human.",
+      },
+      {
+        id: "S-04", name: "Knowledge Base Q&A", category: "Support", icon: "book-open", minTier: "Pro", monthlyPrice: 2400.0,
+        description: "Answers questions from the client's own help-center articles and documents.",
+        details: "Answers customer and employee questions using only the client's own knowledge base, with a link to the source article. Says so plainly when the answer is not in the knowledge base instead of guessing.",
+      },
+      {
+        id: "S-05", name: "Document Summarization", category: "Documents", icon: "document-text", minTier: "Pro", monthlyPrice: 2000.0,
+        description: "Turns long contracts, reports, and threads into short, structured summaries.",
+        details: "Summarizes long documents such as contracts, reports, and email threads into a headline, key points, and action items, within a target length. Keeps names, numbers, and dates exactly as written.",
+      },
+      {
+        id: "S-06", name: "Data Extraction", category: "Documents", icon: "table-cells", minTier: "Enterprise", monthlyPrice: 3500.0,
+        description: "Pulls fields such as totals, dates, and parties out of invoices and forms.",
+        details: "Extracts structured fields from invoices, purchase orders, and forms (PDF or image) into a table that other systems can import. Reports a confidence score per field and marks anything it could not read.",
+      },
+    ];
+
+    const agents = [
+      {
+        id: "A-01", name: "Atlas", purpose: "Back-office assistant for operations", owner: "Northwind Logistics", status: "active",
+        skills: ["S-01", "S-02", "S-05", "S-06"], lastRun: "2026-11-19 23:58 UTC",
+        systemPrompt: "You are Atlas, the back-office assistant for Northwind Logistics.\n\nHelp the operations team with email, scheduling, document summaries, and data extraction from shipping documents. Write in clear, concise, professional English. Never send an email or accept a meeting without approval from a Northwind employee. When you extract data from invoices or bills of lading, report any field you are less than 90% sure of.",
+      },
+      {
+        id: "A-02", name: "Beacon", purpose: "Patient support desk agent", owner: "Brightpath Health", status: "failing",
+        skills: ["S-01", "S-03", "S-04"], lastRun: "2026-11-19 22:47 UTC",
+        systemPrompt: "You are Beacon, the patient support agent for Brightpath Health.\n\nTriage incoming support tickets, answer questions using only the Brightpath help center, and draft replies for the support team. Never give medical advice and never ask for or repeat medical record details. If a patient describes an emergency, tell them to call their local emergency number and escalate the ticket as Urgent.",
+      },
+      {
+        id: "A-03", name: "Cipher", purpose: "Legal research and summaries", owner: "Cobalt Legal", status: "active",
+        skills: ["S-04", "S-05"], lastRun: "2026-11-19 20:11 UTC",
+        systemPrompt: "You are Cipher, the legal research assistant for Cobalt Legal.\n\nSummarize case files, contracts, and correspondence, and answer questions from the firm's internal knowledge base. Quote clauses exactly and cite the document and page for every statement. You do not give legal advice; flag anything that needs a lawyer's judgment.",
+      },
+      {
+        id: "A-04", name: "Drift", purpose: "General-purpose agent, unassigned", owner: "AgentHub", status: "inactive",
+        skills: ["S-01", "S-02", "S-03"], lastRun: "2026-08-31 17:00 UTC",
+        systemPrompt: "You are Drift, a general-purpose AgentHub agent that is not assigned to a client.\n\nUntil you are assigned, answer only internal AgentHub test requests. Draft emails, schedule meetings, and triage sample tickets when asked. Do not contact anyone outside AgentHub.",
+      },
+      {
+        id: "A-05", name: "Echo", purpose: "Storefront customer service agent", owner: "Lumen Retail", status: "failing",
+        skills: ["S-01", "S-02"], lastRun: "2026-11-19 21:15 UTC",
+        systemPrompt: "You are Echo, the customer service agent for Lumen Retail's online store.\n\nReply to customer emails about orders, returns, and delivery times, and book callback appointments with the service team. Be warm and brief. Every marketing email must include the unsubscribe footer. Never promise a refund; offer to pass the request to a team member.",
+      },
+      {
+        id: "A-06", name: "Forge", purpose: "Invoice and order processing", owner: "Northwind Logistics", status: "active",
+        skills: ["S-03", "S-04", "S-06"], lastRun: "2026-11-19 23:40 UTC",
+        systemPrompt: "You are Forge, the order and invoice processing agent for Northwind Logistics.\n\nExtract line items, totals, dates, and parties from invoices and purchase orders, triage incoming order tickets, and answer questions from the Northwind operations handbook. Output extracted data as a table. If totals do not add up, stop and flag the document instead of guessing.",
+      },
+    ];
+
+    // Contract lines store skillName so a contract survives skill deletes (13.5).
+    const line = (skillId, skillName, listPrice, soldPrice) => ({ skillId, skillName, listPrice, soldPrice });
+    const contracts = [
+      {
+        id: "C-1001", client: "Northwind Logistics", agent: "Atlas", start: "2026-11-01", end: "2027-04-30", term: 6, status: "Active", totalPaid: 36900.0,
+        discountNote: "Launch promo: 10% off Pro and Enterprise skills",
+        lines: [line("S-01", "Email Drafting", 7200.0, 7200.0), line("S-05", "Document Summarization", 12000.0, 10800.0), line("S-06", "Data Extraction", 21000.0, 18900.0)],
+      },
+      {
+        id: "C-1002", client: "Brightpath Health", agent: "Beacon", start: "2026-11-10", end: "2027-02-09", term: 3, status: "Active", totalPaid: 10980.0,
+        discountNote: "Coupon HEALTH15 on Knowledge Base Q&A; 10% loyalty discount on Ticket Triage",
+        lines: [line("S-03", "Ticket Triage", 5400.0, 4860.0), line("S-04", "Knowledge Base Q&A", 7200.0, 6120.0)],
+      },
+      {
+        id: "C-1003", client: "Cobalt Legal", agent: "Cipher", start: "2026-01-01", end: "2026-12-31", term: 12, status: "Active", totalPaid: 47520.0,
+        discountNote: "Annual commitment: 10% off",
+        lines: [line("S-04", "Knowledge Base Q&A", 28800.0, 25920.0), line("S-05", "Document Summarization", 24000.0, 21600.0)],
+      },
+      {
+        id: "C-1004", client: "Lumen Retail", agent: "Echo", start: "2026-11-15", end: "2026-12-14", term: 1, status: "Active", totalPaid: 1860.0,
+        discountNote: "Coupon WELCOME20 on Email Drafting",
+        lines: [line("S-01", "Email Drafting", 1200.0, 960.0), line("S-02", "Scheduling", 900.0, 900.0)],
+      },
+      {
+        id: "C-1005", client: "Northwind Logistics", agent: "Forge", start: "2026-08-01", end: "2027-01-31", term: 6, status: "Active", totalPaid: 45120.0,
+        discountNote: "10% volume discount on Ticket Triage",
+        lines: [line("S-03", "Ticket Triage", 10800.0, 9720.0), line("S-04", "Knowledge Base Q&A", 14400.0, 14400.0), line("S-06", "Data Extraction", 21000.0, 21000.0)],
+      },
+      {
+        id: "C-1006", client: "Lumen Retail", agent: "Drift", start: "2026-06-01", end: "2026-08-31", term: 3, status: "Past", totalPaid: 5940.0,
+        discountNote: "Trial discount: 10% off Email Drafting",
+        lines: [line("S-01", "Email Drafting", 3600.0, 3240.0), line("S-02", "Scheduling", 2700.0, 2700.0)],
+      },
+      {
+        id: "C-1007", client: "Cobalt Legal", agent: "Cipher", start: "2025-07-01", end: "2025-12-31", term: 6, status: "Past", totalPaid: 24960.0,
+        discountNote: "Coupon LEGAL10 on Knowledge Base Q&A",
+        lines: [line("S-04", "Knowledge Base Q&A", 14400.0, 12960.0), line("S-05", "Document Summarization", 12000.0, 12000.0)],
+      },
+    ];
+
+    // Newest first. Traces are shown verbatim (escape before inserting).
+    const errors = [
+      {
+        id: "E-5001", timestamp: "2026-11-19 22:47 UTC", agent: "Beacon", type: "Timeout", severity: "Critical", resolved: false,
+        description: "Knowledge base lookup exceeded the 30s limit; ticket left unanswered.",
+        trace: [
+          'TimeoutError: skill "knowledge-base-qa" exceeded 30000 ms',
+          "    at SkillRunner.invoke (runtime/skill-runner.ts:212:15)",
+          "    at Agent.handleTicket (agents/beacon/handler.ts:88:22)",
+          "    at TicketQueue.process (queues/ticket-queue.ts:141:9)",
+          "context:",
+          "    agent=A-02 Beacon  client=Brightpath Health",
+          '    ticket=#48219  kb_query="change appointment location"',
+          "    retries=2/2  elapsed_ms=30004",
+          'result: ticket returned to queue "support-urgent" unanswered',
+        ].join("\n"),
+      },
+      {
+        id: "E-5002", timestamp: "2026-11-19 21:15 UTC", agent: "Echo", type: "Auth", severity: "Critical", resolved: false,
+        description: "Calendar OAuth token expired; all scheduling requests rejected.",
+        trace: [
+          "AuthError: 401 Unauthorized - OAuth token expired (calendar.lumenretail)",
+          "    at CalendarClient.request (integrations/calendar/client.ts:77:13)",
+          "    at SchedulingSkill.findSlots (skills/scheduling/index.ts:54:28)",
+          "    at Agent.handleRequest (agents/echo/handler.ts:63:17)",
+          "context:",
+          "    agent=A-05 Echo  client=Lumen Retail",
+          "    token_expired_at=2026-11-19 21:00 UTC",
+          "    failed_requests=17 since 21:00 UTC",
+          "action required: client admin must reconnect the calendar integration",
+        ].join("\n"),
+      },
+      {
+        id: "E-5003", timestamp: "2026-11-19 18:02 UTC", agent: "Beacon", type: "API failure", severity: "Error", resolved: false,
+        description: "Helpdesk API returned 502 Bad Gateway while updating ticket #48213.",
+        trace: [
+          "ApiError: 502 Bad Gateway from helpdesk.brightpath PUT /tickets/48213",
+          "    at HttpClient.send (runtime/http.ts:131:11)",
+          "    at HelpdeskClient.updateTicket (integrations/helpdesk/client.ts:96:20)",
+          "    at TicketTriageSkill.applyTags (skills/ticket-triage/index.ts:118:14)",
+          "context:",
+          "    agent=A-02 Beacon  client=Brightpath Health",
+          "    request_id=req_7f3a91c2  attempts=3",
+          '    response_body="<html>502 Bad Gateway</html>"',
+          'result: tags not applied; ticket left in "unsorted"',
+        ].join("\n"),
+      },
+      {
+        id: "E-5004", timestamp: "2026-11-19 14:32 UTC", agent: "Atlas", type: "Rate limit", severity: "Warning", resolved: false,
+        description: "Email provider throttled outgoing drafts (HTTP 429); retried after 60s.",
+        trace: [
+          "RateLimitError: 429 Too Many Requests (mail.northwind)",
+          "    at MailClient.createDraft (integrations/mail/client.ts:58:19)",
+          "    at EmailDraftingSkill.draft (skills/email-drafting/index.ts:72:25)",
+          "    at Agent.runTask (agents/atlas/handler.ts:45:12)",
+          "context:",
+          "    agent=A-01 Atlas  client=Northwind Logistics",
+          "    retry_after_s=60  drafts_in_batch=48",
+          "result: batch resumed at 14:33 UTC and completed",
+        ].join("\n"),
+      },
+      {
+        id: "E-5005", timestamp: "2026-11-19 09:10 UTC", agent: "Echo", type: "Invalid output", severity: "Error", resolved: false,
+        description: "Marketing email draft was missing the required unsubscribe footer.",
+        trace: [
+          'ValidationError: output failed policy "marketing-email-footer"',
+          "    at OutputValidator.check (runtime/validator.ts:39:11)",
+          "    at EmailDraftingSkill.finalize (skills/email-drafting/index.ts:131:18)",
+          "    at Agent.handleRequest (agents/echo/handler.ts:63:17)",
+          "context:",
+          "    agent=A-05 Echo  client=Lumen Retail",
+          '    campaign="Winter Sale"  draft_id=dr_20261119_0042',
+          '    missing_section="unsubscribe footer"',
+          "result: draft blocked from sending; held for review",
+        ].join("\n"),
+      },
+      {
+        id: "E-5006", timestamp: "2026-11-18 16:45 UTC", agent: "Forge", type: "Timeout", severity: "Warning", resolved: false,
+        description: "Invoice PDF extraction took 41s; completed on the second attempt.",
+        trace: [
+          'TimeoutWarning: skill "data-extraction" took 41200 ms (soft limit 30000 ms)',
+          "    at SkillRunner.invoke (runtime/skill-runner.ts:212:15)",
+          "    at Agent.processDocument (agents/forge/handler.ts:102:20)",
+          "context:",
+          "    agent=A-06 Forge  client=Northwind Logistics",
+          "    document=INV-2026-11-3391.pdf  pages=14",
+          "    attempt=1 timed out, attempt=2 succeeded in 18900 ms",
+          "result: extraction completed; no data lost",
+        ].join("\n"),
+      },
+      {
+        id: "E-5007", timestamp: "2026-11-18 11:20 UTC", agent: "Cipher", type: "Invalid output", severity: "Info", resolved: false,
+        description: "Summary exceeded the 500-word target and was trimmed automatically.",
+        trace: [
+          "OutputNotice: summary length 612 words exceeds target 500",
+          "    at OutputValidator.check (runtime/validator.ts:39:11)",
+          "    at SummarizationSkill.finalize (skills/document-summarization/index.ts:88:16)",
+          "context:",
+          "    agent=A-03 Cipher  client=Cobalt Legal",
+          '    document="Master Services Agreement - Halden Corp.pdf"',
+          "result: summary trimmed to 498 words; key points preserved",
+        ].join("\n"),
+      },
+      {
+        id: "E-5008", timestamp: "2026-11-17 08:05 UTC", agent: "Drift", type: "API failure", severity: "Info", resolved: true,
+        description: "Health-check ping failed while the agent was idle; no client impact.",
+        trace: [
+          "ApiError: health check GET /status returned 503 (agent idle)",
+          "    at HealthMonitor.ping (runtime/health.ts:24:9)",
+          "context:",
+          "    agent=A-04 Drift  client=none (AgentHub)",
+          "    consecutive_failures=1",
+          "result: next ping succeeded at 08:06 UTC; no client impact",
+        ].join("\n"),
+      },
+    ];
+
+    // The one in-memory store (§14). Every section renders from it.
+    const store = { clients, users, skills, agents, contracts, errors };
+
+    // ---- Lookups and derived values (§15). Never stored; computed at render.
+    const findById = (list, id) => list.find((item) => item.id === id);
+    const skillById = (id) => findById(store.skills, id);
+    const agentById = (id) => findById(store.agents, id);
+
+    /** A2: may a user on `plan` use a skill whose minimum tier is `minTier`? */
+    function tierAllows(plan, minTier) {
+      return TIERS.indexOf(plan) >= TIERS.indexOf(minTier);
+    }
+
+    /** 15.2: number of agents in the store whose skills include skillId. */
+    function agentsEnabled(skillId) {
+      return store.agents.filter((a) => a.skills.includes(skillId)).length;
+    }
+
+    /** Sums for one contract: full (list) price, discounts, total paid. */
+    function contractTotals(contract) {
+      const full = contract.lines.reduce((t, l) => t + l.listPrice, 0);
+      const paid = contract.lines.reduce((t, l) => t + l.soldPrice, 0);
+      return { full, discount: full - paid, paid };
+    }
+
+    /** 15.1: the four dashboard metrics and their sub-line numbers. */
+    function dashboardMetrics() {
+      const billed = store.contracts.filter((c) => c.start.startsWith(CURRENT_MONTH));
+      const revenue = billed.reduce((t, c) => t + c.totalPaid, 0);
+      const fullPrice = billed.reduce((t, c) => t + contractTotals(c).full, 0);
+      return {
+        revenue,
+        billedCount: billed.length,
+        fullPrice,
+        losses: fullPrice - revenue,
+        activeAgents: store.agents.filter((a) => a.status === "active").length,
+        failingAgents: store.agents.filter((a) => a.status === "failing").length,
+        totalAgents: store.agents.length,
+      };
+    }
+
+    // ---- Formatting (15.3, A9)
+    const moneyFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const formatMoney = (n) => moneyFormat.format(n);
+
+    /** "−$1,200.00 (10%)" with U+2212, or an em dash when nothing was discounted. */
+    function formatDiscount({ listPrice, soldPrice }) {
+      const discount = listPrice - soldPrice;
+      if (discount <= 0) return "—";
+      return "−" + formatMoney(discount) + " (" + Math.round((discount / listPrice) * 100) + "%)";
+    }
+
+    const formatDate = (iso) =>
+      new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const formatDateRange = (start, end) => formatDate(start) + " – " + formatDate(end);
+    const formatTerm = (months) => (months === 1 ? "1 month" : months + " months");
+
+    /** First letter of the first and last word of a name. */
+    function initials(name) {
+      const words = name.trim().split(/\s+/);
+      return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+    }
+
+    /** Escape dataset text before putting it in a markup string. */
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+    }
+
+    /** SHELL-5 counts: "1 user", "0 users", "6 users". */
+    const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+    /* #endregion PURE */
+
+    /* #region ICONS ====================================================== */
+    // Heroicons v2 outline (24×24). Every icon is decorative (C11, W4).
+    const ICON_PATHS = {
+      "cpu-chip": ["M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"],
+      "squares-2x2": ["M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"],
+      "users": ["M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"],
+      "puzzle-piece": ["M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"],
+      "document-text": ["M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"],
+      "exclamation-triangle": ["M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"],
+      "moon": ["M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"],
+      "sun": ["M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"],
+      "x-mark": ["M6 18 18 6M6 6l12 12"],
+      "eye": ["M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z", "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"],
+      "trash": ["m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"],
+      "cog-6-tooth": ["M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z", "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"],
+      "check-circle": ["M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"],
+      "lock-closed": ["M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"],
+      "chevron-down": ["m19.5 8.25-7.5 7.5-7.5-7.5"],
+      "banknotes": ["M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"],
+      "receipt-percent": ["m9 14.25 6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0c1.1.128 1.907 1.077 1.907 2.185ZM9.75 9h.008v.008H9.75V9Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 4.5h.008v.008h-.008V13.5Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"],
+      "bolt": ["m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"],
+      "exclamation-circle": ["M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"],
+      "chart-bar": ["M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"],
+      "light-bulb": ["M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"],
+      "envelope": ["M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"],
+      "calendar-days": ["M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"],
+      "inbox-stack": ["m7.875 14.25 1.214 1.942a2.25 2.25 0 0 0 1.908 1.058h2.006c.776 0 1.497-.4 1.908-1.058l1.214-1.942M2.41 9h4.636a2.25 2.25 0 0 1 1.872 1.002l.164.246a2.25 2.25 0 0 0 1.872 1.002h2.092a2.25 2.25 0 0 0 1.872-1.002l.164-.246A2.25 2.25 0 0 1 16.954 9h4.636M2.41 9a2.25 2.25 0 0 0-.16.832V12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 12V9.832c0-.287-.055-.57-.16-.832M2.41 9a2.25 2.25 0 0 1 .382-.632l3.285-3.832a2.25 2.25 0 0 1 1.708-.786h8.43c.657 0 1.281.287 1.709.786l3.284 3.832c.163.19.291.404.382.632M4.5 20.25h15A2.25 2.25 0 0 0 21.75 18v-2.625c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125V18a2.25 2.25 0 0 0 2.25 2.25Z"],
+      "book-open": ["M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"],
+      "table-cells": ["M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M12 10.875v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125M13.125 12h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125M20.625 12c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5M12 14.625v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 14.625c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m0 1.5v-1.5m0 0c0-.621.504-1.125 1.125-1.125m0 0h7.5"],
+    };
+
+    /** icon("eye", "size-4") → an aria-hidden inline SVG. */
+    function icon(name, classes = "size-5") {
+      const paths = (ICON_PATHS[name] || []).map((d) => '<path stroke-linecap="round" stroke-linejoin="round" d="' + d + '"/>').join("");
+      return '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="' + classes + '">' + paths + "</svg>";
+    }
+    /* #endregion ICONS */
+
+    /* #region COMPONENTS ================================================= */
+    // Class strings shared by many components (4.1, 4.2).
+    const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-400";
+    const MUTED = "text-stone-500 dark:text-stone-400";
+    const SURFACE = "border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900";
+
+    // ---- 12.7 Badge (colors from 4.3)
+    const BADGE_COLORS = {
+      Active: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300",
+      active: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300",
+      Invited: "bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300",
+      Suspended: "bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300",
+      inactive: "bg-stone-100 text-stone-700 dark:bg-stone-700/50 dark:text-stone-300",
+      Past: "bg-stone-100 text-stone-700 dark:bg-stone-700/50 dark:text-stone-300",
+      Resolved: "bg-stone-100 text-stone-700 dark:bg-stone-700/50 dark:text-stone-300",
+      failing: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300",
+      Critical: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300",
+      Error: "bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300",
+      Warning: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
+      Info: "bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
+      Starter: "bg-stone-100 text-stone-700 dark:bg-stone-700/50 dark:text-stone-300",
+      Pro: "bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300",
+      Enterprise: "bg-violet-100 text-violet-800 dark:bg-violet-500/15 dark:text-violet-300",
+    };
+
+    /**
+     * badge("Critical") → a pill colored by `color` (a BADGE_COLORS key,
+     * defaults to the text). Options: dot (6px status dot), icon (icon name,
+     * size-3.5, before the text), title (native tooltip), color.
+     */
+    function badge(text, { color = text, dot = false, icon: iconName = "", title = "" } = {}) {
+      const colors = BADGE_COLORS[color] || BADGE_COLORS.Starter;
+      return (
+        '<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ' + colors + '"' +
+        (title ? ' title="' + escapeHtml(title) + '"' : "") + ">" +
+        (dot ? '<span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>' : "") +
+        (iconName ? icon(iconName, "size-3.5") : "") +
+        escapeHtml(text) + "</span>"
+      );
+    }
+
+    /** Agent and user status badges carry the dot (4.3). */
+    const statusBadge = (status) => badge(status, { dot: true });
+
+    /** Plan or minimum-tier badge (4.3). */
+    const tierBadge = (tier, options = {}) => badge(options.text || tier, { color: tier, icon: options.icon || "" });
+
+    /** 12.7 skill chip: neutral, rounded-md. */
+    function skillChip(text) {
+      return '<span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">' + escapeHtml(text) + "</span>";
+    }
+
+    // ---- 12.4 Action dropdown
+    /**
+     * actionMenu({ key, label, items }) → the `⋮` trigger and its menu.
+     *   key   unique per row, e.g. "user-U-101"; gives the trigger the id
+     *         "trigger-<key>" so focus can return to it after a modal (13.2.4).
+     *   label the item's name, for aria-label "Actions for <label>".
+     *   items [{ action, id, label, icon, danger, disabled }]; each item is a
+     *         button with data-action / data-id, handled by `actions[action]`.
+     */
+    function actionMenu({ key, label, items }) {
+      const itemsHtml = items
+        .map((item) => {
+          const tone = item.danger ? " text-red-600 dark:text-red-400" : "";
+          const disabled = item.disabled ? " disabled" : "";
+          const disabledClasses = item.disabled ? " opacity-50 cursor-not-allowed" : "";
+          return (
+            '<button type="button" role="menuitem" data-action="' + item.action + '"' +
+            (item.id !== undefined ? ' data-id="' + escapeHtml(item.id) + '"' : "") + disabled +
+            ' class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-stone-100 dark:hover:bg-stone-800 ' + FOCUS + tone + disabledClasses + '">' +
+            icon(item.icon, "size-4 shrink-0") + escapeHtml(item.label) + "</button>"
+          );
+        })
+        .join("");
+      return (
+        '<div class="relative inline-block text-left" data-menu-wrap>' +
+        '<button type="button" id="trigger-' + escapeHtml(key) + '" data-action="menu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-' + escapeHtml(key) + '"' +
+        ' aria-label="Actions for ' + escapeHtml(label) + '"' +
+        ' class="inline-flex size-8 items-center justify-center rounded-lg text-lg leading-none text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100 ' + FOCUS + '">⋮</button>' +
+        '<div role="menu" id="menu-' + escapeHtml(key) + '" aria-label="Actions for ' + escapeHtml(label) + '"' +
+        ' class="absolute right-0 top-full z-30 mt-1 hidden w-48 rounded-lg border border-stone-200 bg-white py-1 shadow-lg dark:border-stone-800 dark:bg-stone-900">' +
+        itemsHtml + "</div></div>"
+      );
+    }
+
+    // ---- 12.8 Data table
+    /**
+     * dataTable({ caption, columns, rows, empty }) → the surface wrapper and table.
+     *   columns [{ label, className, srOnly }]; className adds e.g. "text-right"
+     *           or "hidden lg:table-cell".
+     *   rows    array of row HTML strings (each a full <tr>…</tr>); build cells
+     *           with td() and lastRowCorners() so hover follows the corners.
+     *   empty   text for the empty state ("No users.").
+     * No overflow classes anywhere (SHELL-1), so menus are never clipped.
+     */
+    function dataTable({ caption = "", columns, rows, empty = "" }) {
+      const headCells = columns
+        .map((col, i) => {
+          const corner = (i === 0 ? " rounded-tl-xl" : "") + (i === columns.length - 1 ? " rounded-tr-xl" : "");
+          const content = col.srOnly ? '<span class="sr-only">' + escapeHtml(col.label) + "</span>" : escapeHtml(col.label);
+          return '<th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide ' + (col.className || "") + corner + '">' + content + "</th>";
+        })
+        .join("");
+      const body = rows.length ? rows.join("") : emptyRow(columns.length, empty);
+      return (
+        '<div class="rounded-xl shadow-sm ' + SURFACE + '">' +
+        '<table class="w-full text-sm">' +
+        (caption ? '<caption class="sr-only">' + escapeHtml(caption) + "</caption>" : "") +
+        '<thead class="bg-stone-50 text-stone-500 dark:bg-stone-800/60 dark:text-stone-400"><tr>' + headCells + "</tr></thead>" +
+        "<tbody>" + body + "</tbody></table></div>"
+      );
+    }
+
+    /** Standard row classes: top border and hover color (4.1, 12.8). */
+    const ROW = "border-t border-stone-200 hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/50";
+
+    /** A body cell with the standard padding. */
+    const td = (content, className = "") => '<td class="px-4 py-3 align-middle ' + className + '">' + content + "</td>";
+
+    /** Corner classes for the first/last cell of the last row (12.8). */
+    function lastRowCorners(isLastRow, position) {
+      if (!isLastRow) return "";
+      return position === "first" ? "rounded-bl-xl" : position === "last" ? "rounded-br-xl" : "";
+    }
+
+    // ---- 12.12 Empty state
+    const emptyState = (text) => '<p class="py-10 text-center text-sm ' + MUTED + '">' + escapeHtml(text) + "</p>";
+    const emptyRow = (colspan, text) =>
+      '<tr class="border-t border-stone-200 dark:border-stone-800"><td colspan="' + colspan + '" class="py-10 text-center text-sm ' + MUTED + '">' + escapeHtml(text) + "</td></tr>";
+
+    // ---- 12.3 Metric card (DASH-2)
+    const ACCENTS = {
+      emerald: { tile: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300", border: "border-l-emerald-500" },
+      rose: { tile: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300", border: "border-l-rose-500" },
+      amber: { tile: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300", border: "border-l-amber-500" },
+      red: { tile: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300", border: "border-l-red-500" },
+    };
+
+    /** metricCard({ label, value, sub, icon, accent }) → one <article> card. */
+    function metricCard({ label, value, sub, icon: iconName, accent }) {
+      const a = ACCENTS[accent];
+      return (
+        '<article class="rounded-xl border-l-4 p-5 shadow-sm ' + SURFACE + " " + a.border + '">' +
+        '<div class="flex items-start justify-between gap-3">' +
+        '<h3 class="text-xs font-semibold uppercase tracking-wide ' + MUTED + '">' + escapeHtml(label) + "</h3>" +
+        '<span class="flex size-10 shrink-0 items-center justify-center rounded-lg ' + a.tile + '">' + icon(iconName) + "</span></div>" +
+        '<p class="mt-3 text-3xl font-semibold tracking-tight tabular-nums">' + escapeHtml(value) + "</p>" +
+        '<p class="mt-1 text-xs ' + MUTED + '">' + escapeHtml(sub) + "</p></article>"
+      );
+    }
+
+    // ---- 12.11 Tier lock indicator
+    /** "Requires Pro" with a lock, muted, titled "Upgrade to Pro to unlock". */
+    function tierLock(tier) {
+      return (
+        '<span class="inline-flex items-center gap-1 text-sm ' + MUTED + '" title="Upgrade to ' + escapeHtml(tier) + ' to unlock">' +
+        icon("lock-closed", "size-4") + "Requires " + escapeHtml(tier) + "</span>"
+      );
+    }
+
+    /** The "Included" mark that pairs with tierLock() (USR-4). */
+    function includedMark() {
+      return '<span class="inline-flex items-center gap-1 text-sm">' + icon("check-circle", "size-4 text-emerald-600 dark:text-emerald-400") + "Included</span>";
+    }
+
+    // ---- Detail list for modals (<dl>, two columns)
+    /** detailList([[label, html], …]) → <dl>. Values are HTML: escape text first. */
+    function detailList(pairs) {
+      return (
+        '<dl class="grid grid-cols-2 gap-4">' +
+        pairs.map(([label, value]) => '<div><dt class="text-xs ' + MUTED + '">' + escapeHtml(label) + '</dt><dd class="mt-0.5 text-sm font-medium break-words">' + value + "</dd></div>").join("") +
+        "</dl>"
+      );
+    }
+
+    // ---- 12.5 Buttons
+    const BUTTON = "rounded-lg px-4 py-2 text-sm font-medium " + FOCUS;
+    const BUTTON_SECONDARY = BUTTON + " border border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800";
+    const BUTTON_PRIMARY = BUTTON + " bg-amber-700 text-white hover:bg-amber-800 dark:bg-amber-400 dark:text-stone-950 dark:hover:bg-amber-300";
+    const BUTTON_DANGER = BUTTON + " bg-red-600 text-white hover:bg-red-700";
+
+    /** button("Close") → a modal button. kind: "secondary" | "primary" | "danger". */
+    function button(label, { action = "close-modal", id, kind = "secondary" } = {}) {
+      const classes = kind === "primary" ? BUTTON_PRIMARY : kind === "danger" ? BUTTON_DANGER : BUTTON_SECONDARY;
+      return '<button type="button" data-action="' + action + '"' + (id !== undefined ? ' data-id="' + escapeHtml(id) + '"' : "") + ' class="' + classes + '">' + escapeHtml(label) + "</button>";
+    }
+
+    // ---- 12.5 Modal
+    const modalRoot = document.getElementById("modal-root");
+    const modalState = { open: false, returnTo: null, section: null, onConfirm: null };
+
+    /**
+     * openModal({ title, subtitle, badge, body, footer, wide, focus, lead })
+     * fills the shared root and shows it (13.2).
+     *   title     plain text (escaped here)
+     *   subtitle  plain text, optional
+     *   badge     HTML placed next to the title, optional
+     *   lead      HTML placed before the title block (the confirm-delete icon)
+     *   body      HTML
+     *   footer    HTML (default: one Close button)
+     *   wide      true → max-w-2xl (contract breakdown, error trace)
+     *   focus     CSS selector inside the panel to focus on open (default: ×)
+     * Focus returns to the `⋮` trigger of the last menu used, or to the
+     * visible section's <h2> if that trigger is gone.
+     */
+    function openModal({ title, subtitle = "", badge: badgeHtml = "", lead = "", body = "", footer, wide = false, focus = "[data-close]" }) {
+      closeMenu(false);
+      if (!modalState.open) {
+        modalState.returnTo = lastMenuTrigger;
+        modalState.section = currentSection;
+      }
+      modalRoot.innerHTML =
+        '<div data-backdrop data-action="close-modal" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>' +
+        '<div data-panel class="relative flex max-h-[85vh] w-full ' + (wide ? "max-w-2xl" : "max-w-lg") + ' flex-col rounded-2xl border border-stone-200 bg-white shadow-xl dark:border-stone-800 dark:bg-stone-900">' +
+        '<div class="flex items-start justify-between gap-4 border-b border-stone-200 px-6 py-4 dark:border-stone-800">' +
+        '<div class="flex min-w-0 items-start gap-4">' + lead +
+        '<div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><h3 id="modal-title" class="text-lg font-semibold">' + escapeHtml(title) + "</h3>" + badgeHtml + "</div>" +
+        (subtitle ? '<p class="mt-0.5 text-sm break-words ' + MUTED + '">' + escapeHtml(subtitle) + "</p>" : "") +
+        "</div></div>" +
+        '<button type="button" data-close data-action="close-modal" aria-label="Close" class="-mr-2 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100 ' + FOCUS + '">' + icon("x-mark") + "</button></div>" +
+        '<div class="space-y-5 overflow-y-auto px-6 py-5">' + body + "</div>" +
+        '<div class="flex justify-end gap-3 border-t border-stone-200 px-6 py-4 dark:border-stone-800">' + (footer === undefined ? button("Close") : footer) + "</div>" +
+        "</div>";
+      modalRoot.classList.remove("hidden");
+      modalRoot.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+      modalState.open = true;
+      (modalRoot.querySelector(focus) || modalRoot.querySelector("[data-close]")).focus();
+    }
+
+    /** Close the modal and return focus (13.2.4). */
+    function closeModal() {
+      if (!modalState.open) return;
+      modalRoot.classList.add("hidden");
+      modalRoot.classList.remove("flex");
+      modalRoot.innerHTML = "";
+      document.body.classList.remove("overflow-hidden");
+      modalState.open = false;
+      modalState.onConfirm = null;
+      const trigger = modalState.returnTo && document.getElementById(modalState.returnTo);
+      if (trigger && trigger.offsetParent !== null) trigger.focus();
+      else focusSectionHeading(modalState.section || currentSection);
+      modalState.returnTo = null;
+    }
+
+    // ---- 12.6 Confirm-delete modal
+    /**
+     * confirmDelete({ title, body, onConfirm }) → the shared modal with the
+     * warning icon, Cancel and Delete. onConfirm runs only on Delete; it should
+     * change the store. The modal then closes and renderAll() runs (13.5).
+     */
+    function confirmDelete({ title, body, onConfirm }) {
+      openModal({
+        title,
+        lead: '<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-400">' + icon("exclamation-triangle") + "</span>",
+        body: '<p class="text-sm">' + escapeHtml(body) + "</p>",
+        footer: button("Cancel") + button("Delete", { action: "confirm-delete", kind: "danger" }),
+      });
+      modalState.onConfirm = onConfirm;
+    }
+    /* #endregion COMPONENTS */
+
+    /* #region SHELL ====================================================== */
+    const SECTION_IDS = ["dashboard", "users", "agents", "skills", "contracts", "errors"];
+    const SECTION_LABELS = {
+      dashboard: "Dashboard",
+      users: "User Management",
+      agents: "Agent Management",
+      skills: "Skills",
+      contracts: "Agent Contracts",
+      errors: "Error Log",
+    };
+    const NAV_ACTIVE = ["bg-amber-50", "text-amber-800", "dark:bg-amber-500/15", "dark:text-amber-300"];
+    const NAV_IDLE = ["text-stone-600", "hover:bg-stone-100", "hover:text-stone-900", "dark:text-stone-400", "dark:hover:bg-stone-800", "dark:hover:text-stone-100"];
+
+    let currentSection = "dashboard";
+    let openMenuWrap = null; // the [data-menu-wrap] whose menu is open
+    let lastMenuTrigger = null; // id of the trigger of the last menu an item was chosen from
+
+    /** Section registry. Each SECTION region sets sections.<id> = { render }. */
+    const sections = {};
+
+    /**
+     * Action registry for the one document click listener (13.1.7).
+     * actions[name](id, element, event) runs for a click on [data-action=name].
+     * SECTION regions add their own with Object.assign(actions, { … }).
+     */
+    const actions = {};
+
+    /** Body element a section renders into. */
+    const sectionBody = (id) => document.querySelector('[data-section-body="' + id + '"]');
+
+    function focusSectionHeading(id) {
+      const h2 = document.getElementById(id + "-title");
+      if (h2) h2.focus();
+    }
+
+    /** SHELL-6: show one section, move the active state and the breadcrumb. */
+    function showSection(id) {
+      if (!SECTION_IDS.includes(id)) id = "dashboard";
+      closeMenu(false);
+      currentSection = id;
+      for (const sid of SECTION_IDS) document.getElementById(sid).classList.toggle("hidden", sid !== id);
+      for (const link of document.querySelectorAll('nav [data-action="nav"]')) {
+        const active = link.dataset.id === id;
+        link.classList.remove(...(active ? NAV_IDLE : NAV_ACTIVE));
+        link.classList.add(...(active ? NAV_ACTIVE : NAV_IDLE));
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      document.getElementById("breadcrumb-current").textContent = SECTION_LABELS[id];
+    }
+
+    const sectionFromHash = () => location.hash.replace(/^#/, "");
+
+    // ---- 12.4 / 13.1 Dropdown behavior
+    function openMenu(wrap) {
+      closeMenu(false);
+      const trigger = wrap.querySelector('[data-action="menu"]');
+      wrap.querySelector('[role="menu"]').classList.remove("hidden");
+      trigger.setAttribute("aria-expanded", "true");
+      trigger.classList.add("bg-stone-100", "dark:bg-stone-800");
+      openMenuWrap = wrap;
+    }
+
+    /** Close the open menu; returnFocus moves focus back to its trigger (13.1.4). */
+    function closeMenu(returnFocus) {
+      if (!openMenuWrap) return;
+      const wrap = openMenuWrap;
+      openMenuWrap = null;
+      const trigger = wrap.querySelector('[data-action="menu"]');
+      const menu = wrap.querySelector('[role="menu"]');
+      if (menu) menu.classList.add("hidden");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.classList.remove("bg-stone-100", "dark:bg-stone-800");
+        if (returnFocus && trigger.isConnected) trigger.focus();
+      }
+    }
+
+    // ---- 13.4 Theme
+    function applyThemeToggleState() {
+      const dark = document.documentElement.classList.contains("dark");
+      const toggle = document.getElementById("theme-toggle");
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle("dark");
+      applyThemeToggleState();
+      try {
+        localStorage.setItem("agenthub-theme", dark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    // ---- SHELL-5 section counts (re-rendered after every change)
+    function renderCounts() {
+      const counts = {
+        users: plural(store.users.length, "user"),
+        agents: plural(store.agents.length, "agent"),
+        skills: plural(store.skills.length, "skill"),
+        contracts: plural(store.contracts.length, "contract") + " · " + store.contracts.filter((c) => c.status === "Active").length + " active",
+        errors: plural(store.errors.length, "error") + " · " + store.errors.filter((e) => !e.resolved).length + " unresolved",
+      };
+      for (const [id, text] of Object.entries(counts)) {
+        const el = document.querySelector('[data-count="' + id + '"]');
+        if (el) el.textContent = text;
+      }
+    }
+
+    /** 13.5.2: re-render every section, the counts and the Dashboard from the store. */
+    function renderAll() {
+      closeMenu(false);
+      renderCounts();
+      for (const id of SECTION_IDS) {
+        const body = sectionBody(id);
+        if (sections[id] && body) sections[id].render(body);
+      }
+    }
+
+    // ---- Shell actions
+    Object.assign(actions, {
+      nav(id, el, event) {
+        event.preventDefault();
+        showSection(id);
+        history.replaceState(null, "", "#" + id);
+        window.scrollTo(0, 0);
+      },
+      skip(id, el, event) {
+        event.preventDefault();
+        focusSectionHeading(currentSection);
+      },
+      "toggle-theme"() {
+        toggleTheme();
+      },
+      menu(id, el) {
+        const wrap = el.closest("[data-menu-wrap]");
+        if (openMenuWrap === wrap) closeMenu(false);
+        else openMenu(wrap);
+      },
+      "close-modal"() {
+        closeModal();
+      },
+      "confirm-delete"() {
+        const run = modalState.onConfirm;
+        modalState.onConfirm = null;
+        if (run) run();
+        renderAll(); // first, so closeModal() can tell whether the trigger still exists
+        closeModal();
+      },
+    });
+
+    // ---- The one click listener (13.1.3, 13.1.5, 13.1.7)
+    document.addEventListener("click", (event) => {
+      const el = event.target.closest("[data-action]");
+      const insideOpenMenu = openMenuWrap && openMenuWrap.contains(event.target);
+
+      // A click outside the open menu and its trigger closes it. A click on a
+      // clickable row while a menu is open only closes the menu (AGT-3).
+      if (openMenuWrap && !insideOpenMenu) {
+        closeMenu(false);
+        if (!el || el.tagName === "TR") return;
+      }
+      if (!el || el.disabled) return;
+
+      const name = el.dataset.action;
+      // 13.1.5: choosing a menu item closes the menu, then runs the action.
+      if (el.getAttribute("role") === "menuitem") {
+        const trigger = openMenuWrap && openMenuWrap.querySelector('[data-action="menu"]');
+        lastMenuTrigger = trigger ? trigger.id : null;
+        closeMenu(false);
+      }
+      const handler = actions[name];
+      if (handler) handler(el.dataset.id, el, event);
+    });
+
+    // ---- Keyboard: Escape (13.1.4, 13.2.2) and keeping Tab inside the modal
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (modalState.open) {
+          event.preventDefault();
+          closeModal();
+        } else if (openMenuWrap) {
+          event.preventDefault();
+          closeMenu(true);
+        }
+        return;
+      }
+      if (event.key === "Tab" && modalState.open) {
+        const focusable = [...modalRoot.querySelectorAll("button:not([disabled]), textarea, a[href], pre")].filter((n) => n.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!modalRoot.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // A menu loses its meaning once focus leaves it by Tab: close it.
+    document.addEventListener("focusin", (event) => {
+      if (openMenuWrap && !openMenuWrap.contains(event.target)) closeMenu(false);
+    });
+
+    window.addEventListener("hashchange", () => showSection(sectionFromHash()));
+    /* #endregion SHELL */
+
+    /* ==================================================================
+       SECTIONS. One region each. A region:
+         - sets sections.<id> = { render(body) { body.innerHTML = … } }
+           (render reads only from `store`, and runs on every renderAll());
+         - adds its click handlers with Object.assign(actions, { … }), using
+           the action names listed in SPECS 13.1.7.
+       Keep a section's work inside its region to avoid merge conflicts.
+       ================================================================== */
+
+    /* #region SECTION dashboard (SPECS §6) ================================ */
+    sections.dashboard = {
+      render(body) {
+        body.innerHTML = emptyState("The Dashboard is built in the next step.");
+      },
+    };
+    /* #endregion SECTION dashboard */
+
+    /* #region SECTION users (SPECS §7) ==================================== */
+    sections.users = {
+      render(body) {
+        body.innerHTML = emptyState("User Management is built in the next step.");
+      },
+    };
+    /* #endregion SECTION users */
+
+    /* #region SECTION agents (SPECS §8) =================================== */
+    sections.agents = {
+      render(body) {
+        body.innerHTML = emptyState("Agent Management is built in the next step.");
+      },
+    };
+    /* #endregion SECTION agents */
+
+    /* #region SECTION skills (SPECS §9) =================================== */
+    sections.skills = {
+      render(body) {
+        body.innerHTML = emptyState("Skills is built in the next step.");
+      },
+    };
+    /* #endregion SECTION skills */
+
+    /* #region SECTION contracts (SPECS §10) =============================== */
+    sections.contracts = {
+      render(body) {
+        body.innerHTML = emptyState("Agent Contracts is built in the next step.");
+      },
+    };
+    /* #endregion SECTION contracts */
+
+    /* #region SECTION errors (SPECS §11) ================================== */
+    sections.errors = {
+      render(body) {
+        body.innerHTML = emptyState("The Error Log is built in the next step.");
+      },
+    };
+    /* #endregion SECTION errors */
+
+    /* #region BOOT ======================================================= */
+    applyThemeToggleState();
+    showSection(sectionFromHash());
+    renderAll();
+    /* #endregion BOOT */
+  </script>
+</body>
+</html>

@@ -120,7 +120,10 @@ URL when writing `SPECS.md`.
   `.claude/testing-kit.json`, and the manual for people is
   `docs/testing/KIT-GUIDE.md`. The test command is Node's built-in runner
   (`node --test`, no `package.json`, no dependencies); it picks up files named
-  `*.test.js` or kept in `tests/`. There are no automated tests yet.
+  `*.test.js` or kept in `tests/`. `tests/foundation.test.js` checks the
+  constraints, the shell markup, and the store and derived values in
+  `index.html`; it reads the script's `PURE` region, so keep that region free
+  of DOM access.
 - On every pull request, GitHub runs `python3 context/check.py`, the tests, and
   two gates that fail when a pull request weakens existing tests or changes
   the kit's own files. The second case needs the `allow-test-changes` label,

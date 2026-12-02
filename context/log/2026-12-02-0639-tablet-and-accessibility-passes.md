@@ -1,6 +1,6 @@
 # Tablet pass and accessibility pass on the finished index.html
 
-2026-12-02, Claude in the "Finish tablet and accessibility passes" project thread. PR #<n>, branch `claude/project-thread-gv4wfe`.
+2026-12-02, Claude in the "Finish tablet and accessibility passes" project thread. PR #17, branch `claude/project-thread-gv4wfe`.
 
 - **Input:** the last Phase 5 step: tablet pass and accessibility pass (T7, T8, X1–X9, W1–W9), in both themes, dark now the default (PR #15).
 - **Changed:** one defect found. The Configure textarea's focus ring was `ring-amber-500/30`, about 1.3:1 against the modal, below the 3:1 rule. `SPECS.md` AGT-5 changed first in its own commit, then `index.html` uses `focus:ring-amber-700 focus:border-amber-700` with `dark:` amber-400 (5.0:1 light, 10.2:1 dark). New `tests/accessibility.test.js` checks it and bans translucent focus rings. The existing AGT-5 test in `tests/agents-skills.test.js` asserted the old class string; see Open. Ticked the checklist in `deliverables/3-prototype.md` and the todo box; two gotchas added to `setup.md`.

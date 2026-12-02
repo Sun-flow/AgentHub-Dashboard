@@ -393,9 +393,11 @@ dark:text-red-400`). There are no other row actions.
 `<label for="system-prompt">` reading **System prompt**, then
 `<textarea id="system-prompt" rows="10">` prefilled with the agent's system
 prompt (section 14.4), classes `mt-2 w-full rounded-lg border border-stone-300
-bg-white p-3 font-mono text-sm text-stone-900 focus:border-amber-600
-focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-stone-700
-dark:bg-stone-950 dark:text-stone-100`. The textarea is editable. Under it,
+bg-white p-3 font-mono text-sm text-stone-900 focus:border-amber-700
+focus:outline-none focus:ring-2 focus:ring-amber-700 dark:border-stone-700
+dark:bg-stone-950 dark:text-stone-100 dark:focus:border-amber-400
+dark:focus:ring-amber-400`. The ring uses the solid focus colors from 4.1, so
+it meets the 3:1 rule in 13.7. The textarea is editable. Under it,
 muted `text-xs`: `Changes are kept in memory until the page is reloaded.`
 Footer: **Cancel** (secondary; closes and discards edits) and **Save prompt**
 (primary; writes the textarea value to the agent in the store, then closes).

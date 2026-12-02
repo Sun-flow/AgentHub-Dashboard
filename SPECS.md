@@ -88,7 +88,7 @@ Nov 20, 2026). They are part of the contract.
 | A11 | **Contracts are billed once, in full, on their start date.** "Revenue this month" is the total paid on contracts whose start date is in November 2026. A skill's list price is a monthly price; a contract line's list price is that monthly price × the contract's term in months. | Dashboard, dataset. |
 | A12 | A contract is **Active** when its end date is on or after today (A10), otherwise **Past**. The status is stored in the data and agrees with this rule. | Contracts. |
 | A13 | Configure → "Save prompt" updates the agent's system prompt in memory only (lost on reload). | 8. |
-| A14 | The selected theme is also remembered across reloads in `localStorage` (key `agenthub-theme`), wrapped in `try/catch`; if storage is unavailable the panel starts in light mode. Default is light. | 13.4. |
+| A14 | The selected theme is also remembered across reloads in `localStorage` (key `agenthub-theme`), wrapped in `try/catch`. **Default is dark** (mae, 2026-12-02): the panel opens dark on a first visit and whenever storage is unavailable, and opens light only when `light` was saved. | 13.4. |
 
 ## 4. Visual system
 
@@ -640,10 +640,12 @@ row with its panel; classes and behavior in AGT-3 and 13.3. States: collapsed
 (default; chevron points down) and expanded (chevron points up).
 
 **12.10 Dark mode toggle.** `<button type="button" id="theme-toggle"
-aria-pressed="false" aria-label="Switch to dark mode">` with `size-9 rounded-lg
-border` (border colors), centered icon. In light mode it shows the `moon`
-icon; in dark mode the `sun` icon, `aria-pressed="true"` and `aria-label="Switch
-to light mode"`. Behavior in 13.4.
+aria-pressed="true" aria-label="Switch to light mode">` with `size-9 rounded-lg
+border` (border colors), centered icon. The markup is written in the default
+dark state. In dark mode it shows the `sun` icon, `aria-pressed="true"` and
+`aria-label="Switch to light mode"`; in light mode the `moon` icon,
+`aria-pressed="false"` and `aria-label="Switch to dark mode"`. Behavior in
+13.4.
 
 **12.11 Tier lock indicator.** A greyed (muted `text-stone-500 dark:text-stone-400`, no `opacity-*`)
 row or element with the `lock-closed` icon and the text `Requires <Tier>`, and
@@ -707,9 +709,12 @@ agents.`, `No skills.`
 2. Clicking the toggle adds or removes `dark` on `<html>`, swaps the toggle's
    icon, label and `aria-pressed`, and saves `light` or `dark` to
    `localStorage['agenthub-theme']` in `try/catch`.
-3. A tiny inline script in `<head>`, before the Tailwind script, reads that key
-   in `try/catch` and adds `dark` before first paint when it is `dark`.
-   Otherwise the panel starts light. The OS color preference is ignored.
+3. Dark is the default (A14): the markup is `<html lang="en" class="dark">`.
+   A tiny inline script in `<head>`, before the Tailwind script, reads that key
+   in `try/catch` and removes `dark` before first paint when it is `light`.
+   Otherwise (nothing saved, any other value, or storage unavailable) the panel
+   stays dark. The OS color preference is ignored. On boot the main script
+   sets the toggle's icon, label and `aria-pressed` from `<html>`'s class.
 4. Because navigation never reloads the page and never touches `<html>`'s
    class, the chosen mode is preserved across all six sections, and in every
    modal and menu opened in them.
@@ -1231,10 +1236,13 @@ The prototype is complete when every item below is true. Check at 1280px and
     every section, tables, badges, menus, modals, textarea, chart placeholder)
     between light and dark; no element stays light in dark mode or dark in light mode, except the three
     fixed elements listed under 4.1.
-45. After switching to dark, visiting all six sections and opening a modal and
-    a menu in each keeps dark mode; switching back to light behaves the same.
+45. In dark mode, visiting all six sections and opening a modal and a menu in
+    each keeps dark mode; after switching to light, the same holds for light.
 46. The toggle's icon and label reflect the current mode, and the chosen mode
-    survives a page reload.
+    survives a page reload. On a first visit (nothing saved in
+    `localStorage`), or when storage is unavailable, the panel opens in dark
+    mode with the toggle showing the `sun` icon and `aria-label="Switch to
+    light mode"`.
 
 **Data and formatting**
 

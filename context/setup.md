@@ -178,7 +178,8 @@ ring on a failing `<tr>` (an inset left bar on the first cell is used
 instead); skill descriptions on the agent skill tiles (name and tier only,
 AGT-3); everything in the Stitch "Reject" list, including web fonts and
 Material Symbols; saving the Stitch export as `.html` (it would fail T1 and
-T4).
+T4); following the OS color preference for the default theme
+(SPECS ignores it; dark is the default).
 
 ## Gotchas and preferences
 

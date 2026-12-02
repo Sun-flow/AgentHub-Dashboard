@@ -99,6 +99,64 @@ test.describe("constraints (SPECS §2)", () => {
   });
 });
 
+// A14 / 13.4.3: dark is the default. Run the head theme script against a fake
+// <html> element and a fake localStorage, and check the class it leaves.
+test.describe("default theme (A14, 13.4.3)", () => {
+  const head = html.slice(0, html.indexOf("</head>"));
+  const themeScript = (head.match(/<script>([\s\S]*?)<\/script>/) || [, ""])[1];
+
+  function htmlClassAfterBoot(storage) {
+    const htmlTag = html.match(/<html\b[^>]*>/)[0];
+    const initial = (htmlTag.match(/\bclass="([^"]*)"/) || [, ""])[1].split(/\s+/).filter(Boolean);
+    const classes = new Set(initial);
+    const documentElement = {
+      classList: {
+        add: (c) => classes.add(c),
+        remove: (c) => classes.delete(c),
+        toggle: (c, force) => {
+          const on = force === undefined ? !classes.has(c) : force;
+          on ? classes.add(c) : classes.delete(c);
+          return on;
+        },
+        contains: (c) => classes.has(c),
+      },
+    };
+    vm.runInNewContext(themeScript, { document: { documentElement }, localStorage: storage });
+    return classes.has("dark");
+  }
+
+  const store = (value) => ({ getItem: (k) => (k === "agenthub-theme" ? value : null), setItem() {} });
+
+  test("first visit (nothing saved) opens dark", () => {
+    assert.equal(htmlClassAfterBoot(store(null)), true);
+  });
+
+  test("saved 'dark' opens dark", () => {
+    assert.equal(htmlClassAfterBoot(store("dark")), true);
+  });
+
+  test("saved 'light' opens light", () => {
+    assert.equal(htmlClassAfterBoot(store("light")), false);
+  });
+
+  test("unknown saved value opens dark", () => {
+    assert.equal(htmlClassAfterBoot(store("sepia")), true);
+  });
+
+  test("storage that throws opens dark", () => {
+    const throwing = {
+      getItem() {
+        throw new Error("SecurityError");
+      },
+    };
+    assert.equal(htmlClassAfterBoot(throwing), true);
+  });
+
+  test("the markup itself starts dark: <html lang=\"en\" class=\"dark\">", () => {
+    assert.match(html, /<html lang="en" class="dark">/);
+  });
+});
+
 test.describe("shell (SPECS §5, 13.7)", () => {
   test("SHELL-1/13.7.1: the skip link is the first child of body", () => {
     assert.match(html, /<body[^>]*>\s*<a href="#main" data-action="skip"[^>]*>Skip to content<\/a>/);
@@ -133,11 +191,11 @@ test.describe("shell (SPECS §5, 13.7)", () => {
     ]);
   });
 
-  test("SHELL-4/12.10: header holds the theme toggle in its light-mode state", () => {
+  test("SHELL-4/12.10: header holds the theme toggle in its default dark-mode state", () => {
     assert.match(html, /<header\b/);
     assert.match(
       html,
-      /<button type="button" id="theme-toggle" data-action="toggle-theme" aria-pressed="false" aria-label="Switch to dark mode"/
+      /<button type="button" id="theme-toggle" data-action="toggle-theme" aria-pressed="true" aria-label="Switch to light mode"/
     );
   });
 

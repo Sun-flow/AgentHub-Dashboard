@@ -77,17 +77,18 @@ meets the DoD; none of them needs a spec change.
 
 ### Adopt (no conflict with the brief or the DoD)
 
-Checked against `SPECS.md` on 2026-12-02. Items 1, 3 and 4 turned out to be
-in the spec already; 2 was added in the same commit as the palette.
+Checked against `SPECS.md` on 2026-12-02. Items 1, 3 and 5 turned out to be
+in the spec already; 2 and 4 were added to `SPECS.md`.
 
 1. **Metric card footer line.** A small muted line under each value, derived from §14. Already in DASH-1 (sub-lines).
 2. **Uppercase metric labels** (`text-xs font-semibold uppercase tracking-wide`) and `tabular-nums` on the metric values. Added to DASH-2; money columns already used `tabular-nums`.
 3. **Monospace for machine values**: Tailwind's own `font-mono` stack (no web font, C12 holds). Already used for contract IDs, error timestamps, the trace and the textarea.
-4. **Skill explainer as a callout**: already SKL-1 (tinted box with the `light-bulb` icon).
+4. **Skills row as tiles**: in the expanded agent row, each skill is a tile in a grid with a left amber accent bar, the skill name and its minimum-tier badge on one line. Stitch's description line is left out (mae, 2026-12-02): this is an admin panel, so there is nothing to advertise. Added to AGT-3.
+5. **Skill explainer as a callout**: already SKL-1 (tinted box with the `light-bulb` icon).
 
 Already in the spec and matching Stitch, so nothing to change: the tinted
 pill for the active sidebar link (SHELL-3), status badges with a leading dot
-(§4.3), and the full-width expandable skills row with its skill chips.
+(§4.3), and the full-width expandable skills row.
 
 ### Palette (Q16, decided 2026-12-02: warm)
 

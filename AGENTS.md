@@ -21,8 +21,10 @@ until you have read the rest:
   it.
 - Run `python3 context/check.py` when you start and before every push. It
   fails on the two mistakes above and on broken references inside `context/`.
-- Before you stop, rewrite the "Now" block in `context/todo.md`, commit, and
-  push your branch. The next agent starts with no memory of this session and
-  sees only what is on GitHub.
+- Claim your work with a file in `context/work/` in your branch's first
+  commit. Before you stop, update it and push; when the work is ready to
+  merge, delete it and add an entry in `context/log/` in one closing commit.
+  The next agent starts with no memory of this session and sees only what is
+  on GitHub.
 
 The full rules and the session routine are in `context/setup.md`.

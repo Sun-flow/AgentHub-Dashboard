@@ -2,34 +2,35 @@
 
 Where the work stands, then the ordered plan.
 
-## Now (updated 2026-11-20)
+## Now (updated 2026-12-02)
 
 This block is the only place the project's status is written. Rewrite it
 before you stop (routine in [setup.md](setup.md)); do not append to it. On a
 branch it describes that branch, so it is already true when the branch merges.
 
-- **State:** `SPECS.md` is on `main`: first version in PR #4 (commit
-  `4811646`, alone and before any HTML), accessibility rules in PR #7. This
-  branch changes Agent Management from cards to a table: clicking a row, or
-  the chevron at its far right, opens a full-width skills row under it; the
-  `⋮` menu (Configure, Delete) is the only other row action
-  ([decisions/2026-11-20-agents-as-table.md](decisions/2026-11-20-agents-as-table.md)).
+- **State:** `SPECS.md` is on `main` (PRs #4, #7, #8). This branch saves
+  mae's Google Stitch export as `context/design/stitch-proposal.html.txt` and
+  reviews it in [design/stitch-proposal.md](design/stitch-proposal.md). mae
+  chose the warm palette (Q16), so a separate `SPECS.md` commit recolors the
+  spec to `stone` + `amber`, moves Warning to yellow, and adds uppercase
+  metric labels to the dashboard cards and skill tiles (name and tier) to
+  the agent skills row
+  ([decisions/2026-12-02-warm-palette.md](decisions/2026-12-02-warm-palette.md)).
   There is no HTML and no automated test.
-- **Last sessions (2026-11-20):** mae tried a Google Stitch proposal and
-  disliked its agent cards. This session summarized the agent spec, agreed
-  the table and its row buttons with mae, and rewrote AGT-1 to AGT-4, 12.9,
-  13.3 and acceptance criteria 21, 23, 27, 43, 52 and 53 in one `SPECS.md`
-  commit.
+- **Last session (2026-12-02):** listed the remaining milestone tasks for
+  mae, did Phase 4 from the HTML mae sent, then applied mae's palette choice.
 - **In progress:** nothing half-finished.
-- **Next action:** finish Phase 4 (save the Stitch screenshots and note under
-  `context/design/`, list its divergences), then Phase 5, the build.
+- **Next action:** Phase 5, the build, cut from `main` after this pull
+  request merges. The first `.html` file may be added then (SPECS.md is
+  already on `main`).
 - **Waiting on mae:** merging this pull request.
 - **Tried and ruled out:** a card grid for agents (mae prefers a table).
-  Sortable columns, Pause/Activate and "View errors" row actions (mae chose
-  none of the optional extras). A ring on a failing `<tr>` (rings do not draw
-  on table rows; an inset left bar on the first cell is used instead).
+  Sortable columns, Pause/Activate and "View errors" row actions. A ring on a
+  failing `<tr>` (an inset left bar on the first cell is used instead).
+  Everything in the Stitch "Reject" list, including web fonts and Material
+  Symbols. Saving the Stitch export as `.html` (it would fail T1 and T4).
 - **Last verified:** `python3 context/check.py` printed "0 failed" on this
-  branch (2026-11-20).
+  branch (2026-12-02).
 
 ## Plan
 
@@ -69,8 +70,9 @@ before it.
 
 ## Phase 4 — Stitch visual proposal
 
-- [ ] Generate the proposal from `SPECS.md` ([deliverables/2-stitch-proposal.md](deliverables/2-stitch-proposal.md))
-- [ ] Record divergences and adopted visual direction; update `SPECS.md` in a new commit if needed
+- [x] Generate the proposal from `SPECS.md` ([deliverables/2-stitch-proposal.md](deliverables/2-stitch-proposal.md)) (mae, HTML export saved 2026-12-02)
+- [x] Record divergences and adopted visual direction ([design/stitch-proposal.md](design/stitch-proposal.md), 2026-12-02)
+- [x] Settle Q16 (palette), then apply the "Adopt" list to `SPECS.md` in a new commit (warm palette, 2026-12-02)
 
 ## Phase 5 — Build the prototype
 

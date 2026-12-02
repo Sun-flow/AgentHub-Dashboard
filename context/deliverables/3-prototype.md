@@ -81,7 +81,7 @@ fix the spec first (new commit), then build.
 - [ ] D6.5 modal closes via button and backdrop
 - [ ] D6.6 agent names match
 - [ ] D6.7 resolved entries darkened in place
-- [ ] D6.8 severity colors as agreed
+- [ ] D6.8 severity colors as agreed (Warning is yellow, Q16)
 
 **Global**
 - [ ] X1 dark mode covers everything (sections, tables, badges, dropdowns, modals)

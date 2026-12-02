@@ -127,7 +127,7 @@ project is done when every item is checked. Nothing here is optional.
 | D6.5 | The modal closes via a close button and via backdrop click. | B5 | Click both |
 | D6.6 | Agent names match agents in Agent Management. | B5 | Compare |
 | D6.7 | "Mark as resolved" darkens the entry in place (dimmed row, stays in the list). | decision Q4 | Click |
-| D6.8 | Severities use the agreed colors: Critical red, Error orange, Warning amber, Info blue. | decision Q7 | Visual |
+| D6.8 | Severities use the agreed colors: Critical red, Error orange, Warning yellow, Info blue. | decision Q7, Q16 | Visual |
 
 ## X — Global interactions
 

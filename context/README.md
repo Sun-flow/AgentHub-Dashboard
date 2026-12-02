@@ -37,6 +37,7 @@ Then run `python3 context/check.py` from the repo root and read what it prints.
 | [deliverables/2-stitch-proposal.md](deliverables/2-stitch-proposal.md) | Stitch proposal steps and checklist |
 | [deliverables/3-prototype.md](deliverables/3-prototype.md) | Build order and full completion checklist |
 | [deliverables/4-final-review.md](deliverables/4-final-review.md) | Git, static, and manual test script mirroring the evaluation |
+| [design/stitch-proposal.md](design/stitch-proposal.md) | Review of the Google Stitch proposal: divergences from the DoD, what to adopt, what to reject; the raw export is `design/stitch-proposal.html.txt` |
 | [decisions/](decisions/) | One note per decision or batch of answers from mae |
 | `check.py` | Checks the commit-order rule, links, DoD IDs, question numbers, the handoff, and branches. Run at session start and before every push |
 | [_templates/context-note.md](_templates/context-note.md) | Template for a new note |
@@ -54,3 +55,5 @@ Then run `python3 context/check.py` from the repo root and read what it prints.
 | 2026-11-20 | mae's memory bank generator v5.4 (prompt and checker, uploaded) | Assessed against context/; five ideas adopted, see decisions/2026-11-20-keep-context-adopt-memory-bank-ideas.md; the upload is not kept in the repo |
 | 2026-11-20 | mae: import the accessibility rules from past builds (TrackFlow-Company-Overhaul, tailwind-dashboard, html-tailwindcss-project) | decisions/2026-11-20-accessibility-from-past-builds.md; DoD items W1–W9 added; checklists, check.py updated |
 | 2026-11-20 | mae: agents as a table, not cards; row click and a chevron expand skills; `⋮` keeps Configure and Delete | decisions/2026-11-20-agents-as-table.md; SPECS.md section 8, 12.9, 13.3 and criteria 21, 23, 27, 43, 52, 53 |
+| 2026-12-02 | mae: Google Stitch proposal as an HTML export | Saved as design/stitch-proposal.html.txt (not `.html`, so the T1 and T4 checks stay clean); review in design/stitch-proposal.md; Q16 (palette) opened |
+| 2026-12-02 | mae: switch to warm stone and amber (Q16) | decisions/2026-12-02-warm-palette.md; DoD D6.8 (Warning yellow); SPECS.md §4, DASH-1/2, AGT-3, 13.7.6 recolored in one commit |

@@ -21,13 +21,14 @@ are in [decisions/2026-11-19-open-question-answers.md](decisions/2026-11-19-open
 | Q4 | Delete / Mark as resolved | Delete safely removes the entity from the in-memory data and the UI, with dependent views re-rendered. Resolved errors are darkened in place. |
 | Q5 | Skill detail modal | No price or contracts. New rule: features above a user's tier are greyed out with a lock icon naming the tier. |
 | Q6 | Contracts dropdown | "View detail" only. |
-| Q7 | Error severities/types | Critical (red), Error (orange), Warning (amber), Info (blue); types Timeout, API failure, Rate limit, Auth, Invalid output. |
+| Q7 | Error severities/types | Critical (red), Error (orange), Warning (amber, now yellow per Q16), Info (blue); types Timeout, API failure, Rate limit, Auth, Invalid output. |
 | Q8 | File structure | Single `index.html`. |
 | Q9 | Formats | USD `$12,400.00`; dates `Nov 19, 2026`; timestamps `2026-11-19 14:32 UTC`. |
 | Q10 | `context/` vs commit order | No conflict, as long as no `.html` lands before `SPECS.md`. |
 | Q11 | Tailwind version | v4 browser CDN, one `text/tailwindcss` style block for the dark variant only. |
 | Q12 | Fork the template? | Not required. See [decisions/2026-11-19-no-template-fork.md](decisions/2026-11-19-no-template-fork.md). |
 | Q13 | "Follow these instructions" link | Ignore. |
+| Q16 | Palette after the Stitch proposal | Warm: `stone` neutrals and an `amber` primary; Warning moves to yellow (2026-12-02). See [decisions/2026-12-02-warm-palette.md](decisions/2026-12-02-warm-palette.md). |
 | Q1 | Agent owner | Default: the renting client company; "AgentHub" for idle agents. |
 | Q2 | Users vs clients, plan | Default: users work at client companies; plan = company tier Starter / Pro / Enterprise. |
 | Q14 | Meaning of "safely deletes" | Default: in-page confirm, remove, keep history, recalculate derived numbers. |

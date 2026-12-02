@@ -47,22 +47,22 @@ fix the spec first (new commit), then build.
 - [x] D2.5 tier-locked skills greyed with lock icon + tier name
 
 **Agent Management**
-- [ ] D3.1 ≥4 agents with name, owner, status badge, skill list
-- [ ] D3.2 skill lists collapsed on load
-- [ ] D3.3 expand/collapse with visible smooth transition
-- [ ] D3.4 `⋮` dropdown: Configure, Delete
-- [ ] D3.5 Configure → modal with editable `<textarea>` system prompt
-- [ ] D3.6 modal closes via button and backdrop
-- [ ] D3.7 active, inactive, and failing all appear
+- [x] D3.1 ≥4 agents with name, owner, status badge, skill list
+- [x] D3.2 skill lists collapsed on load
+- [x] D3.3 expand/collapse with visible smooth transition
+- [x] D3.4 `⋮` dropdown: Configure, Delete
+- [x] D3.5 Configure → modal with editable `<textarea>` system prompt
+- [x] D3.6 modal closes via button and backdrop
+- [x] D3.7 active, inactive, and failing all appear
 
 **Skills**
-- [ ] D4.1 ≥4 skills with name, description, agents-enabled count
-- [ ] D4.2 in-panel "what is a skill" explanation
-- [ ] D4.3 `⋮` dropdown: View detail, Delete
-- [ ] D4.4 View detail → modal
-- [ ] D4.5 modal closes via button and backdrop
-- [ ] D4.6 counts match agent skill lists
-- [ ] D4.7 minimum tier shown; modal has no price or contracts
+- [x] D4.1 ≥4 skills with name, description, agents-enabled count
+- [x] D4.2 in-panel "what is a skill" explanation
+- [x] D4.3 `⋮` dropdown: View detail, Delete
+- [x] D4.4 View detail → modal
+- [x] D4.5 modal closes via button and backdrop
+- [x] D4.6 counts match agent skill lists
+- [x] D4.7 minimum tier shown; modal has no price or contracts
 
 **Agent Contracts**
 - [x] D5.1 table, ≥4 contracts, all required columns

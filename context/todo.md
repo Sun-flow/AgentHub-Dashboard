@@ -13,7 +13,7 @@ branch it describes that branch, so it is already true when the branch merges.
   reviews it in [design/stitch-proposal.md](design/stitch-proposal.md). mae
   chose the warm palette (Q16), so a separate `SPECS.md` commit recolors the
   spec to `stone` + `amber`, moves Warning to yellow, and adds uppercase
-  metric labels and skill tiles in the agent row
+  metric labels to the dashboard cards
   ([decisions/2026-12-02-warm-palette.md](decisions/2026-12-02-warm-palette.md)).
   There is no HTML and no automated test.
 - **Last session (2026-12-02):** listed the remaining milestone tasks for

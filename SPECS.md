@@ -82,7 +82,7 @@ Nov 20, 2026). They are part of the contract.
 | A5 (Q4) | **Mark as resolved** dims the error entry in place. It stays in the list. | 11, 13.6. |
 | A6 (Q5, Q15 default) | Each skill has a **minimum tier**. The Skills catalog shows it. The user detail modal lists every skill; skills above the user's plan are greyed out with a lock icon that names the tier required. The skill detail modal shows no price and no contracts. | 7, 9. |
 | A7 (Q6) | The Contracts dropdown has one option: "View detail". | 10. |
-| A8 (Q7) | Error severities and colors: **Critical** red, **Error** orange, **Warning** amber, **Info** blue. Error types: Timeout, API failure, Rate limit, Auth, Invalid output. | 11. |
+| A8 (Q7) | Error severities and colors: **Critical** red, **Error** orange, **Warning** yellow, **Info** blue. Error types: Timeout, API failure, Rate limit, Auth, Invalid output. | 11. |
 | A9 (Q9) | Money is USD as `$12,400.00`. Dates are `Nov 19, 2026`. Timestamps are `2026-11-19 14:32 UTC`. | 15. |
 | A10 | **"Today" is fixed at Nov 20, 2026.** "This month" is November 2026. The prototype never reads the real clock for data. | Dashboard, contract status. |
 | A11 | **Contracts are billed once, in full, on their start date.** "Revenue this month" is the total paid on contracts whose start date is in November 2026. A skill's list price is a monthly price; a contract line's list price is that monthly price × the contract's term in months. | Dashboard, dataset. |
@@ -96,24 +96,24 @@ Nov 20, 2026). They are part of the contract.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Page background (`<body>`) | `bg-slate-50 text-slate-900` | `dark:bg-slate-950 dark:text-slate-100` |
-| Surface (sidebar, top bar, cards, tables, modals) | `bg-white` | `dark:bg-slate-900` |
-| Border | `border-slate-200` | `dark:border-slate-800` |
-| Muted text | `text-slate-500` | `dark:text-slate-400` |
-| Table header row | `bg-slate-50 text-slate-500` | `dark:bg-slate-800/60 dark:text-slate-400` |
-| Row hover | `hover:bg-slate-50` | `dark:hover:bg-slate-800/50` |
-| Primary text and icons | `text-indigo-600` | `dark:text-indigo-300` |
-| Primary buttons | `bg-indigo-600 hover:bg-indigo-700 text-white` | `dark:bg-indigo-500 dark:hover:bg-indigo-400` |
-| Focus ring (every button, link, textarea) | `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600` | `dark:focus-visible:outline-indigo-400` |
+| Page background (`<body>`) | `bg-stone-50 text-stone-900` | `dark:bg-stone-950 dark:text-stone-100` |
+| Surface (sidebar, top bar, cards, tables, modals) | `bg-white` | `dark:bg-stone-900` |
+| Border | `border-stone-200` | `dark:border-stone-800` |
+| Muted text | `text-stone-500` | `dark:text-stone-400` |
+| Table header row | `bg-stone-50 text-stone-500` | `dark:bg-stone-800/60 dark:text-stone-400` |
+| Row hover | `hover:bg-stone-50` | `dark:hover:bg-stone-800/50` |
+| Primary text and icons | `text-amber-700` | `dark:text-amber-300` |
+| Primary buttons | `bg-amber-700 hover:bg-amber-800 text-white` | `dark:bg-amber-400 dark:text-stone-950 dark:hover:bg-amber-300` |
+| Focus ring (every button, link, textarea) | `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700` | `dark:focus-visible:outline-amber-400` |
 | Danger (delete buttons) | `bg-red-600 hover:bg-red-700 text-white` | same |
 
 Every element that has a light color class also has its `dark:` counterpart.
-Nothing may stay light-colored in dark mode. Three elements are intentionally identical in both modes and are the only exceptions: the danger button, the brand tile and `JL` avatar (`bg-indigo-600 text-white`), and the trace `<pre>` (always dark, ERR-4).
+Nothing may stay light-colored in dark mode. Three elements are intentionally identical in both modes and are the only exceptions: the danger button, the brand tile and `JL` avatar (`bg-amber-700 text-white`), and the trace `<pre>` (always dark, ERR-4).
 
 ### 4.2 Typography and spacing
 
 - Page heading (section `<h2>`): `text-2xl font-semibold tracking-tight`.
-- Section intro text: `text-sm text-slate-500 dark:text-slate-400`, one line under the heading.
+- Section intro text: `text-sm text-stone-500 dark:text-stone-400`, one line under the heading.
 - Table text: `text-sm`. Header cells: `text-xs font-medium uppercase tracking-wide`, left-aligned except money columns (right-aligned).
 - Card and modal corners: `rounded-xl` (cards, tables) and `rounded-2xl` (modals).
 - Shadow: cards and tables `shadow-sm`; modals `shadow-xl`; dropdown menus `shadow-lg`.
@@ -128,15 +128,15 @@ All badges: `inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs f
 | User **Active** / Agent **active** / Contract **Active** | `bg-emerald-100 text-emerald-800` | `dark:bg-emerald-500/15 dark:text-emerald-300` |
 | User **Invited** | `bg-sky-100 text-sky-800` | `dark:bg-sky-500/15 dark:text-sky-300` |
 | User **Suspended** | `bg-rose-100 text-rose-800` | `dark:bg-rose-500/15 dark:text-rose-300` |
-| Agent **inactive** / Contract **Past** / error **Resolved** | `bg-slate-100 text-slate-700` | `dark:bg-slate-700/50 dark:text-slate-300` |
+| Agent **inactive** / Contract **Past** / error **Resolved** | `bg-stone-100 text-stone-700` | `dark:bg-stone-700/50 dark:text-stone-300` |
 | Agent **failing** / severity **Critical** | `bg-red-100 text-red-800` | `dark:bg-red-500/15 dark:text-red-300` |
 | Severity **Error** | `bg-orange-100 text-orange-800` | `dark:bg-orange-500/15 dark:text-orange-300` |
-| Severity **Warning** | `bg-amber-100 text-amber-800` | `dark:bg-amber-500/15 dark:text-amber-300` |
+| Severity **Warning** | `bg-yellow-100 text-yellow-800` | `dark:bg-yellow-500/15 dark:text-yellow-300` |
 | Severity **Info** | `bg-blue-100 text-blue-800` | `dark:bg-blue-500/15 dark:text-blue-300` |
-| Plan/tier **Starter** | `bg-slate-100 text-slate-700` | `dark:bg-slate-700/50 dark:text-slate-300` |
+| Plan/tier **Starter** | `bg-stone-100 text-stone-700` | `dark:bg-stone-700/50 dark:text-stone-300` |
 | Plan/tier **Pro** | `bg-indigo-100 text-indigo-800` | `dark:bg-indigo-500/15 dark:text-indigo-300` |
 | Plan/tier **Enterprise** | `bg-violet-100 text-violet-800` | `dark:bg-violet-500/15 dark:text-violet-300` |
-| Skill chip (neutral) | `bg-slate-100 text-slate-700 rounded-md` (not `rounded-full`) | `dark:bg-slate-800 dark:text-slate-300` |
+| Skill chip (neutral) | `bg-stone-100 text-stone-700 rounded-md` (not `rounded-full`) | `dark:bg-stone-800 dark:text-stone-300` |
 
 Agent and user status badges start with a 6px dot: `<span class="size-1.5 rounded-full bg-current"></span>`.
 Badge text is exactly the status word as written in the dataset (agent
@@ -157,7 +157,7 @@ clipped); the only scroll container besides the page is the modal panel. (`<body
 
 **SHELL-2 — Sidebar.** `<aside class="sticky top-0 flex h-screen w-20 shrink-0 flex-col border-r lg:w-64">`
 (surface + border colors from 4.1). Top: brand block, height `h-16`, with a
-`size-9 rounded-lg bg-indigo-600 text-white` tile showing the `cpu-chip` icon,
+`size-9 rounded-lg bg-amber-700 text-white` tile showing the `cpu-chip` icon,
 and next to it (visible from `lg` only, `hidden lg:block`) the word
 **AgentHub** (`font-semibold`) above **Admin** (`text-xs` muted). Below it,
 `<nav aria-label="Primary">` with a `<ul>` of six links, in this order:
@@ -179,17 +179,17 @@ it shows a native tooltip. At the bottom of the sidebar (`mt-auto`, visible
 from `lg` only) a muted line: `Prototype · hardcoded data`.
 
 **SHELL-3 — Active state.** The link for the visible section has
-`aria-current="page"` and the classes `bg-indigo-50 text-indigo-700
-dark:bg-indigo-500/15 dark:text-indigo-300`. Other links use `text-slate-600
-hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400
-dark:hover:bg-slate-800 dark:hover:text-slate-100`. Exactly one link is active
+`aria-current="page"` and the classes `bg-amber-50 text-amber-800
+dark:bg-amber-500/15 dark:text-amber-300`. Other links use `text-stone-600
+hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400
+dark:hover:bg-stone-800 dark:hover:text-stone-100`. Exactly one link is active
 at any time.
 
 **SHELL-4 — Top bar.** `<header class="sticky top-0 z-20 flex h-16 items-center justify-between border-b px-6 ...">`
 (surface + border colors). Left: a breadcrumb, muted `AgentHub Admin`, a `/`,
 then the current section's label (same text as its sidebar link) in
 `font-medium`, updated on every navigation. Right, in order: the **dark mode
-toggle** (12.10) and the admin identity: a `size-8 rounded-full bg-indigo-600
+toggle** (12.10) and the admin identity: a `size-8 rounded-full bg-amber-700
 text-white text-xs font-semibold` circle with the initials **JL**, followed (from
 `lg` only) by **Jordan Lee** (`text-sm font-medium`) over **Platform admin**
 (`text-xs` muted).
@@ -219,8 +219,8 @@ row of four at 1280px and wider. Cards, in order:
 | # | Label | Value (initial) | Sub-line (initial) | Icon | Accent |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Total revenue (this month) | `$49,740.00` | `3 contracts billed in November 2026` | `banknotes` | emerald |
-| 2 | Discount & coupon losses | `$5,160.00` | `Full price $54,900.00 − sold $49,740.00` | `receipt-percent` | amber |
-| 3 | Active agents | `3` | `of 6 agents on the platform` | `bolt` | indigo |
+| 2 | Discount & coupon losses | `$5,160.00` | `Full price $54,900.00 − sold $49,740.00` | `receipt-percent` | rose |
+| 3 | Active agents | `3` | `of 6 agents on the platform` | `bolt` | amber |
 | 4 | Failing agents | `2` | `Flagged as failing right now` | `exclamation-circle` | red |
 
 All four values and sub-lines are computed from the store (section 15), not
@@ -228,22 +228,22 @@ typed into the HTML. Cards 3 and 4 change when an agent is deleted. Cards 1 and 
 never change, because contracts are history and cannot be deleted.
 
 **DASH-2 — Metric card anatomy.** Each card is an `<article>` with surface,
-border, `rounded-xl p-5 shadow-sm`. Top row: the label (`text-sm font-medium`
+border, `rounded-xl p-5 shadow-sm`. Top row: the label (`text-xs font-semibold uppercase tracking-wide`
 muted) on the left and the icon on the right inside a `size-10 rounded-lg`
 tile in the accent color (`bg-<accent>-100 text-<accent>-700
 dark:bg-<accent>-500/15 dark:text-<accent>-300`, e.g. `bg-emerald-100
 text-emerald-700`). Below: the value (`mt-3 text-3xl font-semibold
-tracking-tight`), then the sub-line (`mt-1 text-xs` muted). Each card has a
-`border-l-4` in its accent color (`border-l-emerald-500`, `border-l-amber-500`,
-`border-l-indigo-500`, `border-l-red-500`) so the four metric types are
+tracking-tight tabular-nums`), then the sub-line (`mt-1 text-xs` muted). Each card has a
+`border-l-4` in its accent color (`border-l-emerald-500`, `border-l-rose-500`,
+`border-l-amber-500`, `border-l-red-500`) so the four metric types are
 distinct at a glance. Cards are not clickable.
 
 **DASH-3 — Weekly activity chart placeholder.** Below the grid, a full-width
 block (`w-full`): a surface card with the heading **Weekly activity**
 (`text-base font-semibold`) and the muted text `Agent runs per day, last 7
 days`. Inside it, a placeholder `div` `mt-4 flex h-64 flex-col items-center
-justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300
-dark:border-slate-700 text-slate-500 dark:text-slate-400`, centered contents:
+justify-center gap-2 rounded-lg border-2 border-dashed border-stone-300
+dark:border-stone-700 text-stone-500 dark:text-stone-400`, centered contents:
 the `chart-bar` icon (`size-8`), the label `Weekly activity chart` (`text-sm
 font-medium`), and `Chart placeholder: Mon–Sun` (`text-xs`). It has no
 behavior.
@@ -260,7 +260,7 @@ Columns:
 
 | Column | Content | Responsive |
 | --- | --- | --- |
-| Name | `size-8` circle with the user's initials (`bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 text-xs font-semibold`), then the name (`font-medium`) with the company under it (`text-xs` muted). Under `lg` the email is also shown under the company. | always |
+| Name | `size-8` circle with the user's initials (`bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200 text-xs font-semibold`), then the name (`font-medium`) with the company under it (`text-xs` muted). Under `lg` the email is also shown under the company. | always |
 | Email | the email, muted | `hidden lg:table-cell` |
 | Plan | plan badge (4.3) | always |
 | Status | status badge with dot: Active / Invited / Suspended | always |
@@ -289,7 +289,7 @@ left; on the right either
 - **included** (user's plan ≥ skill's minimum tier): `check-circle` icon in
   `text-emerald-600 dark:text-emerald-400` and the text `Included`; or
 - **locked** (user's plan < skill's minimum tier): the whole row gets
-  muted text `text-slate-500 dark:text-slate-400` (not `opacity-*`, which
+  muted text `text-stone-500 dark:text-stone-400` (not `opacity-*`, which
   would fail contrast), a `lock-closed` icon, and the text
   `Requires <Tier>` (e.g. `Requires Pro`), plus a `title` of
   `Upgrade to <Tier> to unlock`.
@@ -316,7 +316,7 @@ directly under it, its **skills row** (AGT-3). Columns:
 
 | Column | Content | Responsive |
 | --- | --- | --- |
-| Agent | `flex items-center gap-3`: a `size-8 rounded-lg` tile with the `cpu-chip` icon (indigo accent colors as in DASH-2), then the agent name (`font-medium`) with its purpose under it (`text-xs` muted). Under `lg` a third line, `text-xs` muted, shows `<owner> · Last run <timestamp>`. | always |
+| Agent | `flex items-center gap-3`: a `size-8 rounded-lg` tile with the `cpu-chip` icon (amber accent colors as in DASH-2), then the agent name (`font-medium`) with its purpose under it (`text-xs` muted). Under `lg` a third line, `text-xs` muted, shows `<owner> · Last run <timestamp>`. | always |
 | Owner | the owner name | `hidden lg:table-cell` |
 | Status | status badge with dot (AGT-2) | always |
 | Last run | the timestamp, muted | `hidden lg:table-cell` |
@@ -326,7 +326,7 @@ Agent rows have `border-t`, the row hover color and `cursor-pointer`. If every
 agent has been deleted, the body shows one row spanning all columns: `No
 agents.` (12.12).
 
-**AGT-2 — Status badge.** One of `active` (emerald), `inactive` (slate),
+**AGT-2 — Status badge.** One of `active` (emerald), `inactive` (stone),
 `failing` (red), with dot (4.3). The dataset contains all three. A failing
 agent row's first cell also gets a 3px red bar on its left edge,
 `shadow-[inset_3px_0_0_0_var(--color-red-500)]`, the same in light and dark,
@@ -359,12 +359,16 @@ and open in a full-width row between that agent's row and the next one.
     readers. The row takes no height.
   - **Expanded:** `grid-rows-[1fr] opacity-100` in place of `grid-rows-[0fr]
     opacity-0`, and no `inert`. The agent row and the skills row both get
-    `bg-slate-50 dark:bg-slate-800/40` so they read as one block.
+    `bg-stone-50 dark:bg-stone-800/40` so they read as one block.
   - The panel's only child is `<div class="overflow-hidden">` holding
     `<div class="pb-4 pl-15 pr-4 pt-1">` (`pl-15` lines it up with the agent name): a
     label `Skills (<n>)` (`text-xs font-medium uppercase tracking-wide`
-    muted), then a `<ul class="mt-2 flex flex-wrap gap-2">` of skill chips
-    (4.3), one per skill on the agent, in catalog order. An agent with no
+    muted), then a `<ul class="mt-2 grid gap-2 md:grid-cols-2 xl:grid-cols-3">`
+    of skill tiles, one per skill on the agent, in catalog order. Each tile is
+    an `<li class="rounded-lg border border-stone-200 bg-white p-3
+    dark:border-stone-700 dark:bg-stone-900">` holding the skill name
+    (`text-sm font-medium`), its short description from 14.3 (`mt-0.5 text-xs`
+    muted), and its minimum-tier badge (`mt-2`, plan/tier colors from 4.3). An agent with no
     skills (possible after skill deletes) shows the muted text `No skills
     enabled.` instead of the list.
 - **Toggling.** The chevron and the row click both swap the panel classes and
@@ -386,10 +390,10 @@ dark:text-red-400`). There are no other row actions.
 <Agent name>` with subtitle `Owner: <owner> · Status: <status>`. Body: a
 `<label for="system-prompt">` reading **System prompt**, then
 `<textarea id="system-prompt" rows="10">` prefilled with the agent's system
-prompt (section 14.4), classes `mt-2 w-full rounded-lg border border-slate-300
-bg-white p-3 font-mono text-sm text-slate-900 focus:border-indigo-500
-focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700
-dark:bg-slate-950 dark:text-slate-100`. The textarea is editable. Under it,
+prompt (section 14.4), classes `mt-2 w-full rounded-lg border border-stone-300
+bg-white p-3 font-mono text-sm text-stone-900 focus:border-amber-600
+focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-stone-700
+dark:bg-stone-950 dark:text-stone-100`. The textarea is editable. Under it,
 muted `text-xs`: `Changes are kept in memory until the page is reloaded.`
 Footer: **Cancel** (secondary; closes and discards edits) and **Save prompt**
 (primary; writes the textarea value to the agent in the store, then closes).
@@ -410,11 +414,11 @@ Heading **Skills**. Intro: `The catalog of capabilities that can be enabled on a
 Count: `<n> skills`.
 
 **SKL-1 — "What is a skill?" explainer.** Above the catalog, a callout box
-`rounded-xl border border-indigo-200 bg-indigo-50 p-5 dark:border-indigo-500/30
-dark:bg-indigo-500/10` with the `light-bulb` icon (`text-indigo-600
-dark:text-indigo-400`), the heading **What is a skill?** (`text-sm
-font-semibold`), and this text (`text-sm`, `text-slate-700
-dark:text-slate-300`):
+`rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-500/30
+dark:bg-amber-500/10` with the `light-bulb` icon (`text-amber-700
+dark:text-amber-400`), the heading **What is a skill?** (`text-sm
+font-semibold`), and this text (`text-sm`, `text-stone-700
+dark:text-stone-300`):
 
 > A skill is a packaged capability that can be enabled on an agent: the
 > instructions, tools, and integrations it needs to do one kind of job, such as
@@ -425,7 +429,7 @@ dark:text-slate-300`):
 **SKL-2 — Skill card grid.** `<ul class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">`,
 one `<article>` card per skill in catalog order (S-01 to S-06). Card (surface,
 border, `rounded-xl p-5 shadow-sm`): header row with a `size-10 rounded-lg`
-indigo icon tile showing the skill's icon (14.3), the skill name (`text-base
+amber icon tile showing the skill's icon (14.3), the skill name (`text-base
 font-semibold`) and its category (`text-xs` muted), and the `⋮` dropdown on
 the right. Then the short description (`mt-3 text-sm` muted, at most 2 lines
 with `line-clamp-2`). Footer row (`mt-4 flex items-center justify-between`):
@@ -457,7 +461,7 @@ listing the names of the agents that have the skill as skill chips, or muted
 `Delete skill?`, body `<Name> will be removed from the catalog and from every
 agent that has it. Past contracts keep their records.` Confirming removes the
 skill from the store and from every agent's skill list, then re-renders: the
-card disappears, the count drops, affected agents' skills rows show one fewer chip
+card disappears, the count drops, affected agents' skills rows show one fewer tile
 (`Skills (<n>)`), and the user detail modal's Skill access list no longer lists
 it. Contract lines that name the skill are unchanged.
 
@@ -475,12 +479,12 @@ order (C-1001 to C-1007). Columns:
 | Agent | agent name | always |
 | Skills | one skill chip per contract line, wrapping (`flex flex-wrap gap-1`) | `hidden lg:table-cell`; under `lg` the text `<n> skills` is shown under the agent name |
 | Dates | start date, an en dash, end date: `Nov 1, 2026 – Apr 30, 2027`. Under `lg` the end date wraps to a second line | always |
-| Status | badge `Active` (emerald) or `Past` (slate), from the stored status | always |
+| Status | badge `Active` (emerald) or `Past` (stone), from the stored status | always |
 | Amount paid | total paid, right-aligned, `font-medium tabular-nums` | always |
 | (actions) | `⋮` dropdown | always |
 
 **CON-2 — Active vs past.** Past rows additionally use muted text
-(`text-slate-500 dark:text-slate-400`) for every text cell; badges and skill chips keep their normal colors.
+(`text-stone-500 dark:text-stone-400`) for every text cell; badges and skill chips keep their normal colors.
 The dataset holds 5 Active and 2 Past contracts.
 
 **CON-3 — Contract action dropdown.** `⋮` opens a menu with one item:
@@ -493,10 +497,10 @@ title. Body:
    `6 months`), Billed on (the start date), Status (badge).
 2. An itemized `<table>` headed **Contracted skills**, columns: Skill, List
    price, Sold price, Discount. One row per contract line. Discount shows
-   `−$1,200.00 (10%)` in `text-amber-700 dark:text-amber-400`, or `—` in muted
+   `−$1,200.00 (10%)` in `text-rose-700 dark:text-rose-400`, or `—` in muted
    text when list = sold. Money columns are right-aligned, `tabular-nums`.
 3. A totals block under the table (right-aligned rows): `Full price` = sum of
-   list prices; `Discounts & coupons` = `−` sum of discounts (amber);
+   list prices; `Discounts & coupons` = `−` sum of discounts (rose);
    `Total paid` = sum of sold prices, `text-base font-semibold`, with a
    `border-t` above it. Total paid always equals the Amount paid shown in the
    table row.
@@ -518,11 +522,11 @@ Count: `<n> errors · <u> unresolved`.
 | Agent | agent name, `font-medium` | always |
 | Type | **error type badge**, text = the type (e.g. `Timeout`), colored by the entry's severity (4.3) | always |
 | Severity | **severity badge**, text = severity (e.g. `Critical`), same color | `hidden lg:table-cell` |
-| Description | the short description; if resolved, a `Resolved` slate badge after it | always (wraps) |
+| Description | the short description; if resolved, a `Resolved` stone badge after it | always (wraps) |
 | (actions) | `⋮` dropdown | always |
 
 **ERR-2 — Color coding.** Both badges use the severity colors: Critical red,
-Error orange, Warning amber, Info blue (A8). The Type badge always has a `title`
+Error orange, Warning yellow, Info blue (A8). The Type badge always has a `title`
 attribute equal to the severity, which explains the color under `lg`, where
 the Severity column is hidden. Above the table, a legend row shows the four
 severity badges with their names so the color code is explained.
@@ -538,16 +542,16 @@ second item reads **Resolved**, is a disabled `<button disabled>` with
 Error ID, Agent, Type (badge), Severity (badge), Timestamp, Status (plain text
 `Open` or `Resolved`), then
 a block headed **Full trace** containing the error's trace (14.6) in a
-`<pre class="mt-2 max-h-72 overflow-auto rounded-lg bg-slate-950 p-4 font-mono
-text-xs leading-relaxed text-slate-100">` (same classes in dark mode, plus
-`dark:ring-1 dark:ring-slate-800`). Footer: **Close**, and, only if the entry
+`<pre class="mt-2 max-h-72 overflow-auto rounded-lg bg-stone-950 p-4 font-mono
+text-xs leading-relaxed text-stone-100">` (same classes in dark mode, plus
+`dark:ring-1 dark:ring-stone-800`). Footer: **Close**, and, only if the entry
 is open, a primary **Mark as resolved** button that resolves it (ERR-5) and
 closes the modal.
 
 **ERR-5 — Mark as resolved.** Sets `resolved: true` on the entry in the
 store and re-renders: the row stays in its place and is darkened: the `<tr>` gets
-`bg-slate-100 dark:bg-slate-950` and every text cell except the actions cell
-switches to `text-slate-600 dark:text-slate-400` (no `opacity-*`, so the text
+`bg-stone-100 dark:bg-stone-950` and every text cell except the actions cell
+switches to `text-stone-600 dark:text-stone-400` (no `opacity-*`, so the text
 still meets AA contrast), the `Resolved` badge appears after the
 description, the dropdown item becomes disabled **Resolved**, and the header
 count's unresolved number drops by one. E-5008 starts resolved so the dimmed
@@ -587,20 +591,20 @@ left accent border. Props: label, value, sub-line, icon, accent color. Static
 holding the trigger and the menu.
 - Trigger: `<button type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for <item name>">⋮</button>`,
   classes `inline-flex size-8 items-center justify-center rounded-lg text-lg
-  leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-900
-  dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100`.
-- Menu: `<div role="menu" class="absolute right-0 top-full z-30 mt-1 w-48 rounded-lg border bg-white py-1 shadow-lg dark:bg-slate-900 ... hidden">`.
-  Items are `<button role="menuitem" class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800">`
+  leading-none text-stone-500 hover:bg-stone-100 hover:text-stone-900
+  dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100`.
+- Menu: `<div role="menu" class="absolute right-0 top-full z-30 mt-1 w-48 rounded-lg border bg-white py-1 shadow-lg dark:bg-stone-900 ... hidden">`.
+  Items are `<button role="menuitem" class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-stone-100 dark:hover:bg-stone-800">`
   with an icon (`size-4`) and label.
 - States: closed (`hidden` on the menu, `aria-expanded="false"`), open (no
-  `hidden`, `aria-expanded="true"`, trigger keeps `bg-slate-100
-  dark:bg-slate-800`). Behavior in 13.1.
+  `hidden`, `aria-expanded="true"`, trigger keeps `bg-stone-100
+  dark:bg-stone-800`). Behavior in 13.1.
 
 **12.5 Modal.** One shared modal root, a direct child of `<body>`:
 `<div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">`.
 Open state swaps `hidden` for `flex`. Children:
-- Backdrop: `<div data-backdrop class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>`.
-- Panel: `<div class="relative flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border bg-white shadow-xl dark:bg-slate-900 ...">`
+- Backdrop: `<div data-backdrop class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>`.
+- Panel: `<div class="relative flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border bg-white shadow-xl dark:bg-stone-900 ...">`
   (`max-w-2xl` for the contract breakdown and error trace modals). Panel
   header (`flex items-start justify-between gap-4 border-b px-6 py-4`): title
   `<h3 id="modal-title" class="text-lg font-semibold">`, optional badge,
@@ -608,9 +612,9 @@ Open state swaps `hidden` for `flex`. Children:
   with the `x-mark` icon. Body (`overflow-y-auto px-6 py-5 space-y-5`). Footer
   (`flex justify-end gap-3 border-t px-6 py-4`).
 - Buttons: secondary `rounded-lg border px-4 py-2 text-sm font-medium
-  hover:bg-slate-50 dark:hover:bg-slate-800` (+ border colors); primary
-  `rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white
-  hover:bg-indigo-700`; danger per 4.1.
+  hover:bg-stone-50 dark:hover:bg-stone-800` (+ border colors); primary
+  `rounded-lg bg-amber-700 px-4 py-2 text-sm font-medium text-white
+  hover:bg-amber-800 dark:bg-amber-400 dark:text-stone-950 dark:hover:bg-amber-300`; danger per 4.1.
 - States: closed / open; light/dark. Behavior in 13.2.
 
 **12.6 Confirm-delete modal.** The modal (12.5) with: `exclamation-triangle`
@@ -639,7 +643,7 @@ border` (border colors), centered icon. In light mode it shows the `moon`
 icon; in dark mode the `sun` icon, `aria-pressed="true"` and `aria-label="Switch
 to light mode"`. Behavior in 13.4.
 
-**12.11 Tier lock indicator.** A greyed (muted `text-slate-500 dark:text-slate-400`, no `opacity-*`)
+**12.11 Tier lock indicator.** A greyed (muted `text-stone-500 dark:text-stone-400`, no `opacity-*`)
 row or element with the `lock-closed` icon and the text `Requires <Tier>`, and
 a `title` of `Upgrade to <Tier> to unlock`. In the skill cards, the lock icon
 inside the tier badge marks skills that need Pro or Enterprise.
@@ -730,7 +734,7 @@ These rules come from the project's accessibility items (DoD W1–W9). They use
 only markup, ARIA, JavaScript and Tailwind classes.
 
 1. **Skip link.** The first focusable element on the page:
-   `<a href="#main" data-action="skip" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] rounded-lg bg-white px-4 py-2 text-sm font-medium text-indigo-700 shadow-lg dark:bg-slate-900 dark:text-indigo-300">Skip to content</a>`.
+   `<a href="#main" data-action="skip" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] rounded-lg bg-white px-4 py-2 text-sm font-medium text-amber-800 shadow-lg dark:bg-stone-900 dark:text-amber-300">Skip to content</a>`.
    It is hidden until it gets focus. Activating it calls
    `event.preventDefault()` (so the hash and the visible section do not change)
    and moves focus to the visible section's `<h2>`.
@@ -751,10 +755,14 @@ only markup, ARIA, JavaScript and Tailwind classes.
    name as text; the dots and colors only repeat it.
 6. **Contrast.** All text meets WCAG 2.2 AA (4.5:1, or 3:1 for text 24px and
    larger) in light and dark, and focus rings meet 3:1. The muted pairs in 4.1
-   (`text-slate-500` on white or `slate-50`, `dark:text-slate-400` on
-   `slate-900` or `slate-950`) pass. Never use `text-slate-400` on a light
-   surface, `dark:text-slate-500` on a dark one, or `opacity-*` on text. The
-   only exception is a disabled `<button disabled>` (ERR-3), which WCAG
+   (`text-stone-500` on white or `stone-50`, `dark:text-stone-400` on
+   `stone-900` or `stone-950`) pass. Never use `text-stone-400` on a light
+   surface, `dark:text-stone-500` on a dark one, or `opacity-*` on text. The
+   amber primary pairs in 4.1 also pass: `text-amber-700` on white or
+   `stone-50` (about 4.8:1 to 5:1), white on `bg-amber-700`, and
+   `text-stone-950` on `dark:bg-amber-400`. Never put white text on
+   `amber-400`, `amber-500` or `amber-600`, or `amber-500`/`amber-600` text on
+   a light surface. The only exception is a disabled `<button disabled>` (ERR-3), which WCAG
    exempts.
 7. **Reduced motion.** Every class list with a `transition-*` also has
    `motion-reduce:transition-none`. Menus and modals appear without
@@ -1180,7 +1188,7 @@ The prototype is complete when every item below is true. Check at 1280px and
 
 32. The Error Log shows 8 entries with timestamp, agent name, a color-coded
     type badge and a short description; Critical is red, Error orange,
-    Warning amber, Info blue, and a legend explains the colors.
+    Warning yellow, Info blue, and a legend explains the colors.
 33. Every entry's `⋮` dropdown offers View detail and Mark as resolved.
 34. View detail opens a modal with the full trace in a monospace block.
 35. Mark as resolved dims that row in place, adds a `Resolved` badge, keeps

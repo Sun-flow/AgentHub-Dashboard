@@ -8,42 +8,37 @@ This block is the only place the project's status is written. Rewrite it
 before you stop (routine in [setup.md](setup.md)); do not append to it. On a
 branch it describes that branch, so it is already true when the branch merges.
 
-- **State:** Phase 5, all six sections built. On `main`: the foundation
-  (PR #10), Dashboard + User Management (PR #11), and Agent Contracts + Error
-  Log (PR #12). This branch adds Agent Management (SPECS §8: the agents table
-  with the expandable skills row of name-and-tier tiles, Configure and
-  Delete) and Skills (§9: explainer, card catalog, View detail and Delete),
-  with `main` merged in.
+- **State:** Phase 5, all six sections built and merged (PRs #10 to #13).
+  The page deploys to GitHub Pages on every push to `main` (PR #14,
+  https://sun-flow.github.io/AgentHub-Dashboard/). This branch makes dark the
+  default theme (mae, [decisions/2026-12-02-dark-default.md](decisions/2026-12-02-dark-default.md)):
+  SPECS A14, 12.10 and 13.4.3 changed first, then `index.html` and tests.
 - **How the sections are added:** each section owns two marked regions in
   `index.html`, its `<section>` in the markup (`SECTION n: …` comments) and
   `/* #region SECTION <id> */` in the script. A region sets
   `sections.<id>.render(body)` and adds its click handlers with
   `Object.assign(actions, { … })`, using the action names in SPECS 13.1.7.
-  Shared code goes in COMPONENTS; anything a section adds there should be
-  generic. Section tests (`tests/dashboard-users.test.js`,
-  `tests/agents-skills.test.js`, `tests/contracts-errors.test.js`) render
-  the sections outside a browser and check the markup and actions against
-  the spec.
-- **Last session (2026-12-02):** built Agents and Skills and checked them in
-  Chromium at 1280px and 768px, both themes: row and chevron toggles with the
-  300ms transition (instant with reduced motion), menus not toggling rows,
-  Configure save/cancel, deletes and their knock-on counts, focus return, and
-  axe-core with the table expanded, a menu open and each modal open (no
-  violations). Then merged `main` (PRs #11 and #12) into this branch. The
-  other four sections were browser-checked the same way on their branches.
+  Shared code goes in COMPONENTS. Section tests render the sections outside a
+  browser and check the markup and actions against the spec.
+- **Last session (2026-12-02):** dark default. Checked in Chromium at 1280px:
+  a first visit opens dark with the toggle reading "Switch to light mode";
+  switching to light survives a reload, and switching back to dark does too;
+  axe-core found no violations in dark on the Dashboard.
 - **In progress:** nothing half-finished.
 - **Next action:** after this merges, the tablet and accessibility passes on
   the finished page (Phase 5), then Phase 6.
-- **Waiting on mae:** merging this pull request.
+- **Waiting on mae:** merging this pull request. The `main` ruleset may still
+  require a `suite` check that nothing produces; if so, remove it from the
+  ruleset.
 - **Tried and ruled out:** a card grid for agents (mae prefers a table).
   Sortable columns, Pause/Activate and "View errors" row actions. A ring on a
   failing `<tr>` (an inset left bar on the first cell is used instead).
   Skill descriptions on the agent skill tiles (name and tier only, AGT-3).
   Everything in the Stitch "Reject" list, including web fonts and Material
   Symbols. Saving the Stitch export as `.html` (it would fail T1 and T4).
+  Following the OS color preference for the default theme (SPECS ignores it).
 - **Last verified:** `python3 context/check.py` printed "0 failed" and
-  `node --test` passed 91 of 91 on this branch after merging `main`
-  (2026-12-02).
+  `node --test` passed 97 of 97 on this branch (2026-12-02).
 
 ## Plan
 

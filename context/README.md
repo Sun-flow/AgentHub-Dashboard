@@ -57,3 +57,4 @@ Then run `python3 context/check.py` from the repo root and read what it prints.
 | 2026-11-20 | mae: agents as a table, not cards; row click and a chevron expand skills; `⋮` keeps Configure and Delete | decisions/2026-11-20-agents-as-table.md; SPECS.md section 8, 12.9, 13.3 and criteria 21, 23, 27, 43, 52, 53 |
 | 2026-12-02 | mae: Google Stitch proposal as an HTML export | Saved as design/stitch-proposal.html.txt (not `.html`, so the T1 and T4 checks stay clean); review in design/stitch-proposal.md; Q16 (palette) opened |
 | 2026-12-02 | mae: switch to warm stone and amber (Q16) | decisions/2026-12-02-warm-palette.md; DoD D6.8 (Warning yellow); SPECS.md §4, DASH-1/2, AGT-3, 13.7.6 recolored in one commit |
+| 2026-12-02 | mae: make dark theme the default | decisions/2026-12-02-dark-default.md; SPECS.md A14, 12.10, 13.4.3, criteria 45–46 |

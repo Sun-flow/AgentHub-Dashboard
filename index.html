@@ -1044,19 +1044,267 @@
     /* #endregion SECTION users */
 
     /* #region SECTION agents (SPECS §8) =================================== */
+    // Open or closed state per agent id (AGT-3); survives renderAll().
+    const expandedAgents = new Set();
+
+    const AGENT_FAILING_BAR = "shadow-[inset_3px_0_0_0_var(--color-red-500)]";
+    const AGENT_EXPANDED_BG = "bg-stone-50 dark:bg-stone-800/40";
+    const AGENT_TOGGLE_BUTTON =
+      "inline-flex size-8 items-center justify-center rounded-lg text-lg leading-none text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100 " + FOCUS;
+
+    // Class strings for the parts that change when a row opens or closes.
+    // render() and toggle-skills both use them, so the two can never disagree.
+    const agentRowClass = (open) => ROW + " cursor-pointer" + (open ? " " + AGENT_EXPANDED_BG : "");
+    const skillsRowClass = (open) => (open ? AGENT_EXPANDED_BG : "");
+    const agentCellClass = (agent, open, isLast, position) => {
+      const classes = ["px-4 py-3 align-middle"];
+      if (position === "first" && agent.status === "failing") classes.push(AGENT_FAILING_BAR);
+      if (isLast && !open) classes.push(lastRowCorners(true, position));
+      return classes.join(" ");
+    };
+    const skillsCellClass = (agent, open, isLast) =>
+      "p-0" + (open && agent.status === "failing" ? " " + AGENT_FAILING_BAR : "") + (open && isLast ? " rounded-b-xl" : "");
+    const skillsPanelClass = (open) =>
+      "grid transition-all duration-300 ease-in-out motion-reduce:transition-none " + (open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0");
+    const chevronIconClass = (open) => "size-5 transition-transform duration-300 motion-reduce:transition-none" + (open ? " rotate-180" : "");
+
+    /** The tiles inside an agent's skills row (AGT-3), in catalog order. */
+    function agentSkillTiles(agent) {
+      const enabled = store.skills.filter((s) => agent.skills.includes(s.id));
+      const list = enabled.length
+        ? '<ul class="mt-2 grid gap-2 md:grid-cols-2 xl:grid-cols-3">' +
+          enabled
+            .map(
+              (s) =>
+                '<li class="flex items-center justify-between gap-2 rounded-lg border border-l-4 border-stone-200 border-l-amber-500 bg-white px-3 py-2 dark:border-stone-700 dark:border-l-amber-400 dark:bg-stone-900">' +
+                '<span class="text-sm font-medium">' + escapeHtml(s.name) + "</span>" + tierBadge(s.minTier) + "</li>"
+            )
+            .join("") +
+          "</ul>"
+        : '<p class="mt-2 text-sm ' + MUTED + '">No skills enabled.</p>';
+      return '<p class="text-xs font-medium uppercase tracking-wide ' + MUTED + '">Skills (' + enabled.length + ")</p>" + list;
+    }
+
+    /** The agent row and its skills row (AGT-1, AGT-3). */
+    function agentRows(agent, isLast) {
+      const open = expandedAgents.has(agent.id);
+      const id = escapeHtml(agent.id);
+      const name = escapeHtml(agent.name);
+      const nameCell =
+        '<div class="flex items-center gap-3">' +
+        '<span class="flex size-8 shrink-0 items-center justify-center rounded-lg ' + ACCENTS.amber.tile + '">' + icon("cpu-chip", "size-5") + "</span>" +
+        '<div class="min-w-0"><p class="font-medium">' + name + "</p>" +
+        '<p class="text-xs ' + MUTED + '">' + escapeHtml(agent.purpose) + "</p>" +
+        '<p class="text-xs lg:hidden ' + MUTED + '">' + escapeHtml(agent.owner) + " · Last run " + escapeHtml(agent.lastRun) + "</p></div></div>";
+      const actionsCell =
+        '<div class="inline-flex items-center justify-end gap-1">' +
+        '<button type="button" data-action="toggle-skills" data-id="' + id + '" aria-expanded="' + open + '" aria-controls="skills-' + id + '" aria-label="Skills for ' + name + '" class="' + AGENT_TOGGLE_BUTTON + '">' +
+        icon("chevron-down", chevronIconClass(open)) + "</button>" +
+        actionMenu({
+          key: "agent-" + agent.id,
+          label: agent.name,
+          items: [
+            { action: "configure-agent", id: agent.id, label: "Configure", icon: "cog-6-tooth" },
+            { action: "delete-agent", id: agent.id, label: "Delete", icon: "trash", danger: true },
+          ],
+        }) +
+        "</div>";
+      const agentRow =
+        '<tr data-action="toggle-skills" data-id="' + id + '" class="' + agentRowClass(open) + '">' +
+        '<td class="' + agentCellClass(agent, open, isLast, "first") + '">' + nameCell + "</td>" +
+        '<td class="' + agentCellClass(agent, open, isLast, "middle") + ' hidden lg:table-cell">' + escapeHtml(agent.owner) + "</td>" +
+        '<td class="' + agentCellClass(agent, open, isLast, "middle") + '">' + statusBadge(agent.status) + "</td>" +
+        '<td class="' + agentCellClass(agent, open, isLast, "middle") + " hidden lg:table-cell " + MUTED + '">' + escapeHtml(agent.lastRun) + "</td>" +
+        '<td class="' + agentCellClass(agent, open, isLast, "last") + ' w-24 text-right">' + actionsCell + "</td></tr>";
+      const skillsRow =
+        '<tr class="' + skillsRowClass(open) + '">' +
+        '<td colspan="5" class="' + skillsCellClass(agent, open, isLast) + '">' +
+        '<div id="skills-' + id + '" class="' + skillsPanelClass(open) + '"' + (open ? "" : " inert") + ">" +
+        '<div class="overflow-hidden"><div class="pb-4 pl-15 pr-4 pt-1">' + agentSkillTiles(agent) + "</div></div></div></td></tr>";
+      return agentRow + skillsRow;
+    }
+
     sections.agents = {
       render(body) {
-        body.innerHTML = emptyState("Agent Management is built in the next step.");
+        body.innerHTML = dataTable({
+          caption: "Agents",
+          columns: [
+            { label: "Agent" },
+            { label: "Owner", className: "hidden lg:table-cell" },
+            { label: "Status" },
+            { label: "Last run", className: "hidden lg:table-cell" },
+            { label: "Actions", srOnly: true, className: "w-24 text-right" },
+          ],
+          rows: store.agents.map((agent, i) => agentRows(agent, i === store.agents.length - 1)),
+          empty: "No agents.",
+        });
       },
     };
+
+    /** Swap an agent's row between collapsed and expanded in place, so the 300ms transition runs (AGT-3). */
+    function setAgentExpanded(agentId, open) {
+      const agent = agentById(agentId);
+      const panel = document.getElementById("skills-" + agentId);
+      if (!agent || !panel) return;
+      if (open) expandedAgents.add(agentId);
+      else expandedAgents.delete(agentId);
+      const isLast = store.agents[store.agents.length - 1] === agent;
+      const skillsTd = panel.parentElement;
+      const skillsTr = skillsTd.parentElement;
+      const agentTr = skillsTr.previousElementSibling;
+      const agentCells = agentTr.children;
+      const positions = ["first", "middle", "middle", "middle", "last"];
+      const extra = ["", " hidden lg:table-cell", "", " hidden lg:table-cell " + MUTED, " w-24 text-right"];
+      for (let i = 0; i < agentCells.length; i++) agentCells[i].className = agentCellClass(agent, open, isLast, positions[i]) + extra[i];
+      agentTr.className = agentRowClass(open);
+      skillsTr.className = skillsRowClass(open);
+      skillsTd.className = skillsCellClass(agent, open, isLast);
+      panel.className = skillsPanelClass(open);
+      panel.inert = !open;
+      const chevron = agentTr.querySelector('button[data-action="toggle-skills"]');
+      chevron.setAttribute("aria-expanded", String(open));
+      chevron.querySelector("svg").setAttribute("class", chevronIconClass(open));
+    }
+
+    Object.assign(actions, {
+      "toggle-skills"(id) {
+        setAgentExpanded(id, !expandedAgents.has(id));
+      },
+      "configure-agent"(id) {
+        const agent = agentById(id);
+        if (!agent) return;
+        openModal({
+          title: "Configure " + agent.name,
+          subtitle: "Owner: " + agent.owner + " · Status: " + agent.status,
+          body:
+            '<div><label for="system-prompt" class="text-sm font-medium">System prompt</label>' +
+            '<textarea id="system-prompt" rows="10" class="mt-2 w-full rounded-lg border border-stone-300 bg-white p-3 font-mono text-sm text-stone-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100">' +
+            escapeHtml(agent.systemPrompt) + "</textarea>" +
+            '<p class="mt-2 text-xs ' + MUTED + '">Changes are kept in memory until the page is reloaded.</p></div>',
+          footer: button("Cancel") + button("Save prompt", { action: "save-prompt", id: agent.id, kind: "primary" }),
+          focus: "#system-prompt",
+        });
+      },
+      "save-prompt"(id) {
+        const agent = agentById(id);
+        const textarea = document.getElementById("system-prompt");
+        if (agent && textarea) agent.systemPrompt = textarea.value;
+        closeModal();
+      },
+      "delete-agent"(id) {
+        const agent = agentById(id);
+        if (!agent) return;
+        confirmDelete({
+          title: "Delete agent?",
+          body: agent.name + " will be removed from Agent Management. Its contracts and error history are kept.",
+          onConfirm() {
+            const index = store.agents.indexOf(agent);
+            if (index >= 0) store.agents.splice(index, 1);
+            expandedAgents.delete(id);
+          },
+        });
+      },
+    });
     /* #endregion SECTION agents */
 
     /* #region SECTION skills (SPECS §9) =================================== */
+    const SKILL_EXPLAINER =
+      "A skill is a packaged capability that can be enabled on an agent: the instructions, tools, and integrations it needs to do one kind of job, such as drafting emails or extracting data from documents. An agent can only do what its skills allow. Clients choose skills for each agent they rent, and each skill requires a minimum subscription tier.";
+
+    /** Tiers at or above a skill's minimum, e.g. ["Pro", "Enterprise"]. */
+    const tiersFrom = (minTier) => TIERS.filter((tier) => tierAllows(tier, minTier));
+
+    /** SKL-2 tier badge: "Starter+", "Pro+" or "Enterprise", with a lock above Starter (12.11). */
+    function skillTierBadge(minTier) {
+      const text = minTier === "Enterprise" ? "Enterprise" : minTier + "+";
+      return tierBadge(minTier, { text, icon: minTier === "Starter" ? "" : "lock-closed" });
+    }
+
+    /** SKL-3: "4 agents enabled", muted at zero. */
+    function agentsEnabledIndicator(count) {
+      return (
+        '<p class="flex items-center gap-1.5 text-sm' + (count === 0 ? " " + MUTED : "") + '">' + icon("cpu-chip", "size-4 shrink-0") +
+        '<span class="font-semibold">' + count + "</span> " + (count === 1 ? "agent enabled" : "agents enabled") + "</p>"
+      );
+    }
+
+    function skillCard(skill) {
+      return (
+        '<li><article class="h-full rounded-xl p-5 shadow-sm ' + SURFACE + '">' +
+        '<div class="flex items-start gap-3">' +
+        '<span class="flex size-10 shrink-0 items-center justify-center rounded-lg ' + ACCENTS.amber.tile + '">' + icon(skill.icon) + "</span>" +
+        '<div class="min-w-0 flex-1"><h3 class="text-base font-semibold">' + escapeHtml(skill.name) + "</h3>" +
+        '<p class="text-xs ' + MUTED + '">' + escapeHtml(skill.category) + "</p></div>" +
+        actionMenu({
+          key: "skill-" + skill.id,
+          label: skill.name,
+          items: [
+            { action: "view-skill", id: skill.id, label: "View detail", icon: "eye" },
+            { action: "delete-skill", id: skill.id, label: "Delete", icon: "trash", danger: true },
+          ],
+        }) +
+        "</div>" +
+        '<p class="mt-3 line-clamp-2 text-sm ' + MUTED + '">' + escapeHtml(skill.description) + "</p>" +
+        '<div class="mt-4 flex items-center justify-between gap-3">' + agentsEnabledIndicator(agentsEnabled(skill.id)) + skillTierBadge(skill.minTier) + "</div>" +
+        "</article></li>"
+      );
+    }
+
     sections.skills = {
       render(body) {
-        body.innerHTML = emptyState("Skills is built in the next step.");
+        const explainer =
+          '<div class="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-500/30 dark:bg-amber-500/10">' +
+          icon("light-bulb", "size-5 shrink-0 text-amber-700 dark:text-amber-400") +
+          '<div><h3 class="text-sm font-semibold">What is a skill?</h3>' +
+          '<p class="mt-1 text-sm text-stone-700 dark:text-stone-300">' + escapeHtml(SKILL_EXPLAINER) + "</p></div></div>";
+        const catalog = store.skills.length
+          ? '<ul class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">' + store.skills.map(skillCard).join("") + "</ul>"
+          : '<div class="rounded-xl shadow-sm ' + SURFACE + '">' + emptyState("No skills.") + "</div>";
+        body.innerHTML = explainer + catalog;
       },
     };
+
+    Object.assign(actions, {
+      "view-skill"(id) {
+        const skill = skillById(id);
+        if (!skill) return;
+        const enabledOn = store.agents.filter((a) => a.skills.includes(skill.id));
+        openModal({
+          title: skill.name,
+          subtitle: skill.category + " skill",
+          body:
+            '<p class="text-sm">' + escapeHtml(skill.details) + "</p>" +
+            detailList([
+              ["Skill ID", escapeHtml(skill.id)],
+              ["Category", escapeHtml(skill.category)],
+              ["Minimum tier", tierBadge(skill.minTier)],
+              ["Available on", escapeHtml(tiersFrom(skill.minTier).join(", "))],
+              ["Agents enabled", String(enabledOn.length)],
+            ]) +
+            '<div><h4 class="text-xs ' + MUTED + '">Enabled on</h4>' +
+            (enabledOn.length
+              ? '<ul class="mt-2 flex flex-wrap gap-2">' + enabledOn.map((a) => "<li>" + skillChip(a.name) + "</li>").join("") + "</ul>"
+              : '<p class="mt-1 text-sm ' + MUTED + '">No agents.</p>') +
+            "</div>",
+        });
+      },
+      "delete-skill"(id) {
+        const skill = skillById(id);
+        if (!skill) return;
+        confirmDelete({
+          title: "Delete skill?",
+          body: skill.name + " will be removed from the catalog and from every agent that has it. Past contracts keep their records.",
+          onConfirm() {
+            const index = store.skills.indexOf(skill);
+            if (index >= 0) store.skills.splice(index, 1);
+            for (const agent of store.agents) {
+              const at = agent.skills.indexOf(id);
+              if (at >= 0) agent.skills.splice(at, 1);
+            }
+          },
+        });
+      },
+    });
     /* #endregion SECTION skills */
 
     /* #region SECTION contracts (SPECS §10) =============================== */

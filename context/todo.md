@@ -8,15 +8,13 @@ This block is the only place the project's status is written. Rewrite it
 before you stop (routine in [setup.md](setup.md)); do not append to it. On a
 branch it describes that branch, so it is already true when the branch merges.
 
-- **State:** Phase 5 has started. `index.html` holds the foundation: the page
-  shell (sidebar, top bar, six `<section>`s with headers and counts, skip
-  link, theme toggle and hash navigation), the shared components (badge,
-  skill chip, `⋮` action dropdown, data table, empty state, metric card, tier
-  lock, detail list, buttons, modal, confirm-delete modal), and the whole
-  store from `SPECS.md` §14 with the derived values and formatting from §15.
-  Each section renders a one-line placeholder for now.
-  `tests/foundation.test.js` checks the constraints, the shell markup, the
-  store and the derived numbers (34 tests, `node --test`).
+- **State:** Phase 5 in progress. `index.html` holds the foundation (shell,
+  shared components, store, derived values) and, on this branch, the Agent
+  Management and Skills sections, built to SPECS §8 and §9: the agents table
+  with the expandable skills row (tiles with name and tier, amber left bar),
+  Configure and Delete, and the skill catalog with the explainer, View detail
+  and Delete. Dashboard + Users and Contracts + Error Log are being built on
+  two other branches.
 - **How the sections are added:** each section owns two marked regions in
   `index.html`, its `<section>` in the markup (`SECTION n: …` comments) and
   `/* #region SECTION <id> */` in the script. A region sets
@@ -24,22 +22,26 @@ branch it describes that branch, so it is already true when the branch merges.
   `Object.assign(actions, { … })`, using the action names in SPECS 13.1.7.
   Shared code goes in COMPONENTS; anything a section adds there should be
   generic. The script's header comment describes the layout.
-- **Last session (2026-12-02):** built and browser-checked the foundation
-  (desktop and tablet, both themes, keyboard, and axe-core with a demo table,
-  menu and modal: no violations).
-- **In progress:** nothing half-finished.
-- **Next action:** build the six sections, in two or three parallel
-  branches cut from `main` after this pull request merges (for example
-  Dashboard + Users, Agents + Skills, Contracts + Error Log). Then the tablet
-  and accessibility passes on the finished page.
-- **Waiting on mae:** merging this pull request.
+  `tests/agents-skills.test.js` shows how to test a section's markup and
+  actions in a vm without a browser.
+- **Last session (2026-12-02):** built Agents and Skills and checked them in
+  Chromium at 1280px and 768px, both themes: row and chevron toggles with the
+  300ms transition (instant with reduced motion), menus not toggling rows,
+  Configure save/cancel, deletes and their knock-on counts, focus return, and
+  axe-core with the table expanded, a menu open and each modal open (no
+  violations).
+- **In progress:** nothing half-finished on this branch.
+- **Next action:** merge the three section branches, then the tablet and
+  accessibility passes on the finished page (Phase 5), then the final review.
+- **Waiting on mae:** reviewing and merging this branch's pull request.
 - **Tried and ruled out:** a card grid for agents (mae prefers a table).
   Sortable columns, Pause/Activate and "View errors" row actions. A ring on a
   failing `<tr>` (an inset left bar on the first cell is used instead).
+  Skill descriptions on the agent skill tiles (name and tier only, AGT-3).
   Everything in the Stitch "Reject" list, including web fonts and Material
   Symbols. Saving the Stitch export as `.html` (it would fail T1 and T4).
 - **Last verified:** `python3 context/check.py` printed "0 failed" and
-  `node --test` passed 34 of 34 on this branch (2026-12-02).
+  `node --test` passed 58 of 58 on this branch (2026-12-02).
 
 ## Plan
 

@@ -69,6 +69,6 @@ before it.
 
 ## Phase 6 — Final review and handoff
 
-- [ ] Run [deliverables/4-final-review.md](deliverables/4-final-review.md) at desktop and tablet widths
-- [ ] Fix anything that fails; re-run only the failing checks
-- [ ] Tell mae the prototype is ready for review
+- [x] Run [deliverables/4-final-review.md](deliverables/4-final-review.md) at desktop and tablet widths (branch `claude/project-thread-kxbuci`, 2026-12-02)
+- [x] Fix anything that fails; re-run only the failing checks (nothing failed, 2026-12-02)
+- [x] Tell mae the prototype is ready for review (2026-12-02)

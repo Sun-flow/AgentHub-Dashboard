@@ -13,14 +13,14 @@ git log --diff-filter=A --reverse --format='%h %ad %s' --date=iso -- '*.html' | 
 git show --stat <specs-commit>
 ```
 
-- [ ] SPECS.md commit is older than the first HTML commit (P3)
-- [ ] SPECS.md commit contains only SPECS.md (P2)
-- [ ] The repo is `Sun-flow/AgentHub-Dashboard` (P6)
-- [ ] `python3 context/check.py` reports no failures
+- [x] SPECS.md commit is older than the first HTML commit (P3)
+- [x] SPECS.md commit contains only SPECS.md (P2)
+- [x] The repo is `Sun-flow/AgentHub-Dashboard` (P6)
+- [x] `python3 context/check.py` reports no failures
 
 ## 2. Spec content
 
-- [ ] ≥3 concrete specs per section, component inventory, numbered acceptance criteria (S3, S5, S6)
+- [x] ≥3 concrete specs per section, component inventory, numbered acceptance criteria (S3, S5, S6)
 
 ## 3. Static checks
 
@@ -31,7 +31,7 @@ grep -n '<style' index.html                    # expect exactly one: the text/ta
 grep -rnE 'react|vue|jquery' --include='*.html' -i .   # expect nothing (T5)
 ```
 
-- [ ] Semantic tags: `header`, `nav`, `main`, `section`, `table` present and used for their purpose (T7)
+- [x] Semantic tags: `header`, `nav`, `main`, `section`, `table` present and used for their purpose (T7)
 
 ## 4. Manual test script (desktop ~1280px, then tablet ~768px)
 
@@ -59,7 +59,7 @@ grep -rnE 'react|vue|jquery' --include='*.html' -i .   # expect nothing (T5)
 11. Run the axe-core scan on every section, with a menu and a modal open, in
    both themes: no violations (W5, W9).
 
-- [ ] All steps pass at desktop width
-- [ ] All steps pass at tablet width
-- [ ] Keyboard walk and axe-core scan pass in light and dark (W1–W9)
-- [ ] The panel looks professional and reads as a reference for backend engineers (T9)
+- [x] All steps pass at desktop width
+- [x] All steps pass at tablet width
+- [x] Keyboard walk and axe-core scan pass in light and dark (W1–W9)
+- [x] The panel looks professional and reads as a reference for backend engineers (T9)

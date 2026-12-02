@@ -217,7 +217,3 @@ being true.
 - A translucent ring such as `ring-amber-500/30` fails the 3:1 focus-ring
   rule (W5) even though axe-core does not flag it; axe does not measure focus
   indicators. Use the solid focus colors from SPECS 4.1. (2026-12-02)
-- On 2026-12-02 GitHub listed `claude/project-thread-1w9k14` as the repo's
-  default branch, not `main`, so a fresh clone can start on that branch.
-  Always branch from `origin/main`. mae can switch it back under the repo's
-  Settings, Branches. (2026-12-02)

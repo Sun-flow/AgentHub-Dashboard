@@ -253,7 +253,7 @@ test.describe("Agent Management (SPECS §8)", () => {
     assert.match(m, /Owner: Lumen Retail · Status: failing/);
     assert.match(m, /<label for="system-prompt"[^>]*>System prompt<\/label>/);
     assert.match(m, /<textarea id="system-prompt" rows="10"[^>]*>You are Echo, the customer service agent for Lumen Retail&#39;s online store\.\n\nReply to customer emails/);
-    assert.match(m, /focus:outline-none focus:ring-2 focus:ring-amber-500\/30/);
+    assert.match(m, /focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-amber-400 dark:focus:ring-amber-400/);
     assert.match(m, /Changes are kept in memory until the page is reloaded\./);
     assert.match(m, /data-action="close-modal"[^>]*>Cancel<\/button>/);
     assert.match(m, /data-action="save-prompt" data-id="A-05"[^>]*>Save prompt<\/button>/);

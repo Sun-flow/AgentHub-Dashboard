@@ -64,7 +64,7 @@ before it.
 
 - [x] Foundation: page shell, shared components, store (PR #10, 2026-12-02)
 - [x] Sections: Dashboard, Users, Agents, Skills, Contracts, Error Log (PRs #11, #12, #13, 2026-12-02)
-- [ ] Tablet pass and accessibility pass on the finished page
+- [x] Tablet pass and accessibility pass on the finished page (branch `claude/project-thread-gv4wfe`, 2026-12-02)
 - [ ] Keep `SPECS.md` and the build in sync (spec changes first, in their own commits)
 
 ## Phase 6 — Final review and handoff

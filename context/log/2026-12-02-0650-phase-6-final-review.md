@@ -1,6 +1,6 @@
 # Phase 6 final review: every check passes, prototype ready for mae
 
-2026-12-02, Claude in the "Run the final review and handoff" project thread. PR #<n>, branch `claude/project-thread-kxbuci`.
+2026-12-02, Claude in the "Run the final review and handoff" project thread. PR #18, branch `claude/project-thread-kxbuci`.
 
 - **Input:** Phase 6 of todo.md: run `deliverables/4-final-review.md` at desktop and tablet widths, fix what fails, hand off to mae.
 - **Changed:** no app code; nothing failed. Ticked every box in `deliverables/4-final-review.md` and the three Phase 6 boxes in `todo.md`. Removed the `setup.md` gotcha about `claude/project-thread-1w9k14` being the default branch: GitHub reports `main` as the default again.

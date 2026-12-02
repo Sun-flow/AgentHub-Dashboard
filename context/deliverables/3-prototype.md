@@ -24,8 +24,8 @@ fix the spec first (new commit), then build.
 - [x] T4 `grep -rn 'style=' --include='*.html' .` returns nothing
 - [x] T5 vanilla JS only, no frameworks, jQuery, or build tools
 - [x] T6 no network calls for data
-- [ ] T7 semantic tags used correctly
-- [ ] T8 usable at desktop (~1280px) and tablet (~768px) widths
+- [x] T7 semantic tags used correctly
+- [x] T8 usable at desktop (~1280px) and tablet (~768px) widths
 
 **Shell**
 - [x] L1 sidebar links to all six sections
@@ -84,23 +84,23 @@ fix the spec first (new commit), then build.
 - [x] D6.8 severity colors as agreed (Warning is yellow, Q16)
 
 **Global**
-- [ ] X1 dark mode covers everything (sections, tables, badges, dropdowns, modals)
-- [ ] X2 mode persists across all six sections
-- [ ] X3 every row's dropdown opens and closes on click
-- [ ] X4 every dropdown closes on outside click
-- [ ] X5 every modal closes via button and backdrop
-- [ ] X6 View detail modal works in Users, Skills, Contracts, Error Log
-- [ ] X7 data consistent everywhere
-- [ ] X8 Delete confirms in-page, removes from data + UI, dependent numbers update
-- [ ] X9 USD and agreed date formats
+- [x] X1 dark mode covers everything (sections, tables, badges, dropdowns, modals)
+- [x] X2 mode persists across all six sections
+- [x] X3 every row's dropdown opens and closes on click
+- [x] X4 every dropdown closes on outside click
+- [x] X5 every modal closes via button and backdrop
+- [x] X6 View detail modal works in Users, Skills, Contracts, Error Log
+- [x] X7 data consistent everywhere
+- [x] X8 Delete confirms in-page, removes from data + UI, dependent numbers update
+- [x] X9 USD and agreed date formats
 
 **Accessibility** ([decision](../decisions/2026-11-20-accessibility-from-past-builds.md))
-- [ ] W1 everything reachable and usable by keyboard, in visual order, no positive `tabindex`
-- [ ] W2 visible focus indicator everywhere, both themes; no bare `outline-none`
-- [ ] W3 `aria-label` on text-less controls, textarea labelled, state ARIA matches the screen
-- [ ] W4 decorative icons `aria-hidden`; badges carry text, not color alone
-- [ ] W5 AA contrast in light and dark (4.5:1 text, 3:1 focus rings and badge outlines)
-- [ ] W6 `motion-reduce:transition-none` on everything that animates
-- [ ] W7 skip link first; one `<h1>`; labelled nav and sections
-- [ ] W8 Escape closes menus and modals; focus moves into modals and back out
-- [ ] W9 axe-core clean on every section, with a menu and a modal open, both themes
+- [x] W1 everything reachable and usable by keyboard, in visual order, no positive `tabindex`
+- [x] W2 visible focus indicator everywhere, both themes; no bare `outline-none`
+- [x] W3 `aria-label` on text-less controls, textarea labelled, state ARIA matches the screen
+- [x] W4 decorative icons `aria-hidden`; badges carry text, not color alone
+- [x] W5 AA contrast in light and dark (4.5:1 text, 3:1 focus rings and badge outlines)
+- [x] W6 `motion-reduce:transition-none` on everything that animates
+- [x] W7 skip link first; one `<h1>`; labelled nav and sections
+- [x] W8 Escape closes menus and modals; focus moves into modals and back out
+- [x] W9 axe-core clean on every section, with a menu and a modal open, both themes

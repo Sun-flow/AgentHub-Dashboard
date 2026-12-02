@@ -208,6 +208,15 @@ being true.
   parallel: the old "Now" block in todo.md conflicted on every Phase 5 merge.
   Anything written per session goes in its own file (a work file, a log
   entry, a decision). Never add a list of those files anywhere. (2026-12-02)
+- The Tailwind browser CDN builds CSS for markup added by JS a moment
+  later, so a Playwright check that reads computed styles right after
+  `openModal()` or a render sees unstyled elements. Wait about 300 ms first.
+  For axe-core and the Tailwind script in the cloud, fetch the npm tarballs
+  from registry.npmjs.org and serve them with `page.route` (jsDelivr is
+  blocked there). (2026-12-02)
+- A translucent ring such as `ring-amber-500/30` fails the 3:1 focus-ring
+  rule (W5) even though axe-core does not flag it; axe does not measure focus
+  indicators. Use the solid focus colors from SPECS 4.1. (2026-12-02)
 - On 2026-12-02 GitHub listed `claude/project-thread-1w9k14` as the repo's
   default branch, not `main`, so a fresh clone can start on that branch.
   Always branch from `origin/main`. mae can switch it back under the repo's
